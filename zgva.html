@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="ka"><head><meta charset="utf-8"><title>ზღვაოსნის აკადემია</title>
+<meta name="claude:search" content="საგანმანათლებლო თამაში მე-4 კლასელებისთვის ზღვებსა და ოკეანეებზე. ხუთი მისია: ამინდისა და სიღრმის სიმულატორი, ლოტი, რუკის ნავიგაცია, ზღვების დაჯგუფება და ვიქტორინა დიპლომით. დამატებითი რეჟიმები: ატლასი, კომპასი, მარილიანობა, ფერები სიღრმეში, კუნძულის კონსტრუქტორი და პორტის ინსპექტორი, სადაც მოსწავლე კაპიტნების ნაამბობს ამოწმებს და მატყუარას ამხელს. ადაპტირებულია ტელეფონისთვის, აქვს ღამის რეჟიმი და შრიფტის ზომის რეგულირება.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e6f5ff">
+<script>
+var FS=[.85,1,1.15,1.3,1.5,1.75,2],FI=1;
+function setTheme(t,sv){var d=document.documentElement,m=document.querySelector("meta[name=theme-color]");d.setAttribute("data-theme",t);if(m)m.content=t=="dark"?"#0b1b2b":"#e6f5ff";if(sv)try{localStorage.setItem("za-theme",t)}catch(e){}}
+function setFs(i,sv){FI=Math.max(0,Math.min(FS.length-1,i));document.documentElement.style.setProperty("--fs",FS[FI]);if(sv)try{localStorage.setItem("za-fs",FI)}catch(e){}}
+(function(){var t,f;try{t=localStorage.getItem("za-theme");f=parseInt(localStorage.getItem("za-fs"))}catch(e){}
+if(t!="dark"&&t!="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";setTheme(t);setFs(isNaN(f)?1:f)})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ზომები და თემა: ცვლადები */
+:root{--bg:#e6f5ff;--cd:#fff;--tx:#12304d;--chip:#dbeeff;--hc:#e8590c;--ok:#2b8a3e;--er:#c92a2a;--dnb:#fff3bf;--dnt:#5c3d00;--cb:#fffbe6;--tb:#f4fbff;--tbl:#12304d22;--inp:#fff;--base:16px;--fs:1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#0b1b2b;--cd:#13304a;--tx:#e8f3ff;--chip:#1f4a70;--hc:#ff922b;--ok:#69db7c;--er:#ff8787;--dnb:#4a3b0a;--dnt:#ffe9a6;--cb:#3a3010;--tb:#0f2740;--tbl:#ffffff30;--inp:#0f2740;color-scheme:dark}
+html{font-size:calc(var(--base)*var(--fs));scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);-webkit-text-size-adjust:100%}
+@media(min-width:768px){:root{--base:17px}}@media(min-width:1200px){:root{--base:18px}}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Georgian",sans-serif;line-height:1.5;overflow-wrap:break-word;transition:background .3s,color .3s}
+#app{max-width:960px;margin:auto;padding:10px max(10px,env(safe-area-inset-right)) 24px max(10px,env(safe-area-inset-left))}
+@media(min-width:1200px){#app{max-width:1120px}}
+/* ზედა პანელი: შრიფტი და ღამის რეჟიმი */
+#tb{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--tb);border-bottom:1px solid var(--tbl);font:700 15px/1 "Noto Sans Georgian",sans-serif;color:var(--tx)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--tb);z-index:19}
+#tb .in{max-width:1120px;margin:auto;display:flex;align-items:center;gap:10px;padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left))}
+#tb .br{display:none;white-space:nowrap}@media(min-width:560px){#tb .br{display:block}}
+#tb .gr{display:flex;align-items:center;gap:6px;margin-left:auto}
+#tb button{font:inherit;min-width:44px;min-height:44px;border:0;border-radius:12px;background:var(--chip);color:var(--tx);cursor:pointer;padding:0 10px}
+#tb button:disabled{opacity:.4;cursor:default}
+#tb #tb-val{min-width:60px;font-size:14px}
+#tb .ts{display:flex;align-items:center;gap:6px;background:none;padding:0 4px}
+#tb .trk{width:46px;height:26px;border-radius:13px;background:#adb5bd;position:relative;transition:background .2s}
+#tb .trk i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+#tb .ts[aria-checked=true] .trk{background:#339af0}#tb .ts[aria-checked=true] .trk i{transform:translateX(20px)}
+@media(max-height:480px){#tb{position:static}body::before{display:none}}
+.hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#0a4a8a;color:#fff;border-radius:16px;padding:8px 14px}
+.pb{flex:1;min-width:120px;height:12px;background:#ffffff40;border-radius:9px;overflow:hidden}.pb i{display:block;height:100%;background:#ffc93c;transition:width .6s}
+.bd{font-size:1.4rem;letter-spacing:3px}
+.card{background:var(--cd);border-radius:18px;padding:14px;margin-top:10px;box-shadow:0 4px 14px #0003;border:1px solid var(--tbl)}
+h2{margin:0 0 8px;color:var(--hc)}h1{color:var(--hc);text-align:center}
+.row{display:flex;gap:14px;flex-wrap:wrap}.row>*{flex:1 1 min(100%,17rem);min-width:0}
+svg{width:100%;height:auto;border-radius:14px;display:block}
+.btn,.opt,.tab{font:inherit;border:0;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:700}.btn:focus-visible,.opt:focus-visible,.tab:focus-visible,#tb button:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+.btn{background:linear-gradient(#ffa94d,#e8590c);color:#fff;margin:4px}
+.opt{display:block;width:100%;text-align:left;background:var(--chip);color:var(--tx);margin:6px 0}
+.opt.ok{background:#8ce99a;color:#12304d}.opt.bad{background:#ffa8a8;color:#12304d;animation:sh .3s}
+.tab{background:var(--chip);color:var(--tx);margin:2px}.sw{width:2.6rem;min-height:0;height:2.6rem;padding:0;border:3px solid #fff}.tab.on{background:#339af0;color:#fff}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+input[type=range]{width:100%;min-height:32px;accent-color:#339af0}input[type=text],select{font:inherit;padding:10px;border-radius:10px;border:2px solid #339af0;background:var(--inp);color:var(--tx)}input[type=text]{width:min(100%,28rem);box-sizing:border-box}#er{color:var(--er)!important}
+.done{background:var(--dnb);color:var(--dnt);border-radius:14px;padding:12px;margin-top:10px;font-weight:700;text-align:center}
+li.ok{color:var(--ok);font-weight:700}ul{padding-left:20px}
+.cr{cursor:pointer;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{to{transform:translateX(40px)}}
+.pin{animation:pl 1.2s infinite;cursor:pointer}@keyframes pl{50%{opacity:.35}}
+.cert{border:8px double #e0a800;background:var(--cb);color:var(--dnt);text-align:center;padding:20px;border-radius:12px}
+.av{font-size:2.1rem;background:var(--chip);border-radius:14px;padding:6px 12px;border:3px solid transparent;cursor:pointer}.av.on{border-color:#e8590c}
+.chip{display:inline-block;margin:3px}
+.chip.s{outline:4px solid #ffc93c}
+:root[data-theme=dark] svg,:root[data-theme=dark] canvas{filter:brightness(.9)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pship{position:relative;margin:0!important}
+.stp{position:absolute;top:12px;right:12px;border:4px solid currentColor;border-radius:10px;padding:2px 10px;font-weight:700;transform:rotate(-10deg);background:var(--cd);z-index:1}
+.stp.ok{color:var(--ok)}.stp.no{color:var(--er)}
+.exb{background:var(--chip);border-radius:12px;padding:8px 10px;margin-top:6px}
+</style></head><body><header id="tb"><div class="in"><span class="br">🧭 ზღვაოსნის აკადემია</span><div class="gr" role="group" aria-label="ხილვადობის პარამეტრები"><button id="tb-minus" aria-label="შრიფტის დაპატარავება" title="შრიფტის დაპატარავება"><span style="font-size:14px">ა</span>−</button><button id="tb-val" aria-label="ნორმალური ზომა" title="ნორმალურ ზომაზე დაბრუნება">100%</button><button id="tb-plus" aria-label="შრიფტის გაზრდა" title="შრიფტის გაზრდა"><span style="font-size:21px">ა</span>+</button><button id="tb-theme" class="ts" role="switch" aria-checked="false" aria-label="ღამის რეჟიმი" title="ღამის რეჟიმი"><span>☀️</span><span class="trk"><i></i></span><span>🌙</span></button></div></div></header><div id="app"><div id="hd"></div><div id="main"></div></div>
+<script>
+const E=id=>document.getElementById(id),esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const BN=["კომპასის ბეჯი","ლოტის ბეჯი","რუკის ბეჯი","დეტექტივის ბეჯი","კაპიტნის ბეჯი"],BI=["🧭","⚓","🗺️","🔎","🏆"];
+let S,CUR;
+function init(){S={n:"",av:"⛵",m:0,b:[0,0,0,0,0],wrong:0,t:[0,0,0],w:10,d:10,loc:0,rd:[0,0,0],cr:[0,0,0],sel:null,pl:{},wp:1,st:0,q:0,sp:[330,120],msg:"",cat:-1,ct:-1,as:null,last:null,v:null}}
+init();
+function render(){
+ E("hd").innerHTML=nav()+(S.m?`<div class="hd"><b>${S.av} ${esc(S.n)}</b><div class="pb"><i style="width:${S.b.filter(x=>x).length*20}%"></i></div><span class="bd" title="ბეჯები">${S.b.map((x,i)=>x?BI[i]:"⚪").join("")}</span></div>`:"");
+ E("main").innerHTML=S.v=="atlas"?atlas():S.v=="eco"?eco():S.v=="cmp"?cmp():S.v=="draw"?draw():S.v=="salt"?salt():S.v=="build"?build():S.v=="lt"?lt():S.v=="port"?port():[intro,m1,m2,m3,m4,m5,cert][S.m]();
+ if(S.m==2&&!S.v)chk2();if(S.v=="draw")dinit();if(S.v=="build")bld();if(S.v=="lt")ltUp();
+}
+function next(){S.b[S.m-1]=1;S.m++;render()}
+const doneBar=()=>`<div class="done">🎉 ბეჯი მოიპოვე: ${BI[S.m-1]} ${BN[S.m-1]}! <button class="btn" onclick="next()">${S.m==5?"სერტიფიკატი":"შემდეგი მისია"} ➜</button></div>`;
+function ch(o,c,ok,ex){CUR={c,ok,ex};return `<div>`+o.map((t,i)=>[i,t]).sort(()=>Math.random()-.5).map(([i,t])=>`<button class="opt" onclick="pk(this,${i})">${t}</button>`).join("")+`</div><div id="fb"></div>`}
+function pk(b,i){if(i==CUR.c){b.classList.add("ok");document.querySelectorAll(".opt").forEach(x=>x.disabled=1);E("fb").textContent="✅ სწორია! ყოჩაღ!";setTimeout(CUR.ok,900)}else{b.classList.add("bad");b.disabled=1;S.wrong++;E("fb").textContent="❌ არა უშავს, სცადე კიდევ!"+(CUR.ex?" 💡 "+CUR.ex:"")}}
+/* intro */
+function intro(){return `<div class="card" style="text-align:center"><div style="font-size:4rem">🧭🌊</div><h1>ახალგაზრდა ზღვაოსნის აკადემია:<br>ექსპედიცია ზღვებში</h1><p>ჩაწერე სახელი (დიპლომზე დაგეწერება) და აირჩიე გემი:</p><input type="text" id="nm" maxlength="25" placeholder="შენი სახელი" value="${esc(S.n)}" oninput="S.n=this.value"><p>${["⛵","🚢","🛥️","🚤"].map(a=>`<span class="av ${S.av==a?"on":""}" onclick="S.av='${a}';render()">${a}</span>`).join(" ")}</p><button class="btn" onclick="go0()">⚓ ექსპედიციის დაწყება</button><div id="er" style="color:#c92a2a"></div></div>`}
+function go0(){if(!S.n.trim()){E("er").textContent="ჯერ სახელი ჩაწერე!";return}S.m=1;render()}
+/* M1 */
+const wl=v=>v<34?"მშვიდი":v<67?"ზომიერი":"ძლიერი შტორმი",dl=v=>v<34?"თავთხელი":v<67?"საშუალო":"ძალიან ღრმა";
+const TS=["დააყენე წყნარი, თავთხელი ზღვა — წყალი მოცისფრო-მომწვანო უნდა გახდეს","გამოიწვიე ძლიერი ქარი — დაინახე აქაფებული ტალღები და მუქი წყალი","დააყენე ძალიან ღრმა და მშვიდი ზღვა — წყალი მუქ ლურჯად გადადის"];
+function m1(){return `<div class="card"><h2>მისია 1: ამინდისა და სიღრმის სიმულატორი</h2><div class="row"><svg viewBox="0 0 400 260"><rect id="sk" width="400" height="260"/><circle cx="335" cy="45" r="22" fill="#ffd54a"/><path id="wv"/><g id="fm"></g><text id="sh" font-size="46" text-anchor="middle">${S.av}</text></svg><div><label>🌬️ ქარის სიძლიერე: <b id="wl"></b></label><input type="range" min="0" max="100" value="${S.w}" oninput="S.w=+this.value"><label>🌊 ზღვის სიღრმე: <b id="dl"></b></label><input type="range" min="0" max="100" value="${S.d}" oninput="S.d=+this.value"><ul style="list-style:none">${TS.map((t,i)=>`<li id="t${i}">${S.t[i]?"✅":"⬜"} ${t}</li>`).join("")}</ul></div></div><div id="dn"></div></div>`}
+const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t));
+function loop(ts){requestAnimationFrame(loop);if(S.m!=1||!E("wv"))return;
+ const t=ts/500,w=S.w/100,d=S.d/100,A=4+w*22;let c=mix([95,216,200],[10,40,120],d);c=mix(c,[52,72,95],w*.55);
+ const wy=x=>120+Math.sin(x/32+t*(1+w*2.5))*A;
+ E("sk").setAttribute("fill",`rgb(${mix([150,215,255],[80,95,115],w)})`);
+ let p="M0,"+wy(0);for(let x=10;x<=400;x+=10)p+=` L${x},${wy(x)}`;
+ E("wv").setAttribute("d",p+" V260 H0Z");E("wv").setAttribute("fill",`rgb(${c})`);
+ E("sh").setAttribute("transform",`translate(200 ${wy(200)+10}) rotate(${Math.sin(t*1.3)*w*22})`);
+ let f="";if(w>.5)for(let i=0;i<9;i++){const x=(i*47+ts/25*w)%400;f+=`<circle cx="${x}" cy="${wy(x)}" r="${3+w*4}" fill="#fff" opacity=".85"/>`}
+ E("fm").innerHTML=f;E("wl").textContent=wl(S.w);E("dl").textContent=dl(S.d);
+ const c3=[S.w<25&&S.d<30,S.w>70,S.d>75&&S.w<30];
+ c3.forEach((v,i)=>{if(v&&!S.t[i]){S.t[i]=1;E("t"+i).textContent="✅ "+TS[i];E("t"+i).className="ok"}});
+ if(S.t.every(x=>x)&&!E("dn").innerHTML)E("dn").innerHTML=doneBar()}
+requestAnimationFrame(loop);
+/* M2 */
+const LOC=[["ნაპირთან ახლოს",20,150],["შუა ზღვაში",150,215],["ღრმა უფსკრულთან",500,268]];
+const CR=[["🪼","მედუზა — უხერხემლო ცხოველია",90,125],["🐟","თევზი — ღრძილებით სუნთქავს",230,100],["🐬","დელფინი — ზღვის ძუძუმწოვარია",120,85]];
+function m2(){const by=LOC[S.loc][2];return `<div class="card"><h2>მისია 2: ძველი ზღვაოსნის ლოტი და ბინადრები</h2><p>ლოტი თოკზე გამობმული სიმძიმეა — ძველად მისით სიღრმეს ზომავდნენ.</p><div>${LOC.map((l,i)=>`<button class="tab ${S.loc==i?"on":""}" onclick="S.loc=${i};render()">${S.rd[i]?"✅ ":""}${l[0]}</button>`).join("")}</div><div class="row"><svg viewBox="0 0 400 300"><rect width="400" height="60" fill="#bfe9ff"/><rect y="60" width="400" height="240" fill="#1c7ed6"/><path d="M0,${by} Q100,${by-14} 200,${by} T400,${by} V300 H0Z" fill="#c9a66b"/><text x="200" y="55" font-size="40" text-anchor="middle">${S.av}</text><line id="rp" x1="200" y1="62" x2="200" y2="62" stroke="#7a4b1e" stroke-width="3" stroke-dasharray="6 3"/><circle id="ld" cx="200" cy="62" r="8" fill="#333"/><text id="fl" x="212" y="70" font-weight="bold" fill="#fff"></text>${CR.map((c,i)=>`<text class="cr" x="${c[2]+i*20}" y="${c[3]+(S.loc==0?0:i*0)}" font-size="30" onclick="cr(${i})">${c[0]}</text>`).join("")}</svg><div><button class="btn" onclick="drop()">⚓ ჩაუშვი ლოტი</button><div id="qa"></div><h3>📓 დღიური (დააწკაპუნე ბინადრებზე)</h3><ul id="dy" style="list-style:none">${CR.map((c,i)=>`<li id="y${i}" class="${S.cr[i]?"ok":""}">${S.cr[i]?"✅ "+c[1]:"❓ ბინადარი ჯერ ვერ იპოვე"}</li>`).join("")}</ul></div></div><div id="dn"></div></div>`}
+function drop(){if(S.busy)return;S.busy=1;E("qa").innerHTML="";const L=LOC[S.loc],by=L[2]-10,t0=performance.now();
+ (function f(t){const p=Math.min(1,(t-t0)/2200),y=62+(by-62)*p;if(!E("rp")){S.busy=0;return}E("rp").setAttribute("y2",y);E("ld").setAttribute("cy",y);E("fl").setAttribute("y",y-12);
+ if(p<1)requestAnimationFrame(f);else{S.busy=0;E("fl").textContent="📏 ნიშნული: "+L[1]+" მ";const loc=S.loc;E("qa").innerHTML="<p><b>რამდენი მეტრია აქ სიღრმე?</b></p>"+ch(["20 მ","150 მ","500 მ"],loc,()=>{S.rd[loc]=1;render()},"ლოტის თოკზე ბოლო ნიშნული სიღრმეს გვიჩვენებს — ზღვის ფსკერს რაც უფრო ახლოს აღწევს ლოტი, მით მეტი მეტრია. შეადარე სამი ლოკაცია: ნაპირთან ყველაზე თავთხელია, უფსკრულთან — ყველაზე ღრმა.")}})(t0)}
+function cr(i){S.cr[i]=1;E("y"+i).className="ok";E("y"+i).textContent="✅ "+CR[i][1];chk2()}
+function chk2(){if(S.rd.every(x=>x)&&S.cr.every(x=>x)&&E("dn")&&!E("dn").innerHTML)E("dn").innerHTML=doneBar()}
+/* M3 */
+const WP=[[330,120,"შავი ზღვა"],[306,150,"ბოსფორი"],[304,205,"ხმელთაშუა ზღვა"],[200,220,"ხმელთაშუა ზღვა"],[100,222,"გიბრალტარი"],[40,215,"ატლანტის ოკეანე"]];
+function m3(){const s=S.st;return `<div class="card"><h2>მისია 3: გაიყვანე გემი ოკეანეში!</h2><svg viewBox="0 0 600 360"><rect width="600" height="360" fill="#4dabf7"/><polygon fill="#8ce99a" points="85,0 600,0 600,200 450,200 400,190 330,190 300,190 260,205 200,208 140,212 100,212 85,170"/><polygon fill="#f2d66b" points="100,232 200,230 300,238 380,242 430,250 600,250 600,360 120,360 100,300"/><ellipse cx="330" cy="120" rx="50" ry="25" fill="#4dabf7"/><line x1="306" y1="142" x2="304" y2="200" stroke="#4dabf7" stroke-width="8"/><ellipse cx="470" cy="125" rx="30" ry="42" fill="#74c0fc" stroke="#1864ab" stroke-width="3"/><polygon points="385,118 412,114 414,134 388,138" fill="#e8590c"/><g font-size="11" font-weight="bold" fill="#0b3a66" text-anchor="middle"><text x="200" y="80" font-size="16" fill="#2b8a3e">ევროპა</text><text x="540" y="70" font-size="16" fill="#2b8a3e">აზია</text><text x="380" y="310" font-size="16" fill="#8a5a00">აფრიკა</text><text x="42" y="120" fill="#fff">ატლანტის</text><text x="42" y="133" fill="#fff">ოკეანე</text><text x="330" y="100" fill="#fff">შავი ზღვა</text><text x="470" y="75" fill="#fff">კასპიის ზღვა</text><text x="400" y="108" fill="#c92a2a" font-size="13" stroke="#fff" stroke-width=".4">საქართველო</text><text x="250" y="224" fill="#fff" font-size="9">ხმელთაშუა ზღვა</text></g>${s==0?WP.slice(1).map((w,i)=>i+1>=S.wp?`<g class="pin" onclick="go(${i+1})"><circle cx="${w[0]}" cy="${w[1]}" r="10" fill="#fff" stroke="#e8590c" stroke-width="3"/><text x="${w[0]}" y="${w[1]+4}" font-size="11" font-weight="bold" text-anchor="middle">${i+1}</text></g>`:"").join(""):""}<g id="ship" style="transform:translate(${S.sp[0]}px,${S.sp[1]}px);transition:transform 1s linear"><text font-size="26" text-anchor="middle" y="8">${S.av}</text></g></svg><div id="ms" style="font-weight:700;margin:8px 0">${s==0?"დააჭირე წერტილებს თანმიმდევრობით: №1 ("+WP[1][2]+") — გაიყვანე გემი შავი ზღვიდან ატლანტის ოკეანეში!":""}</div>${s==1?`<button class="btn" onclick="casp()">🌊 სცადე გემის გაყვანა კასპიის ზღვიდან ოკეანეში</button><div id="qa"></div>`:s==2?`<h3>თბილისის ზღვა — გამოცანა</h3><p>შეძლებ თუ არა თბილისის ზღვიდან გემით ოკეანეში მოხვედრას? რატომ?</p>`+ch(["დიახ, მდინარით პირდაპირ ოკეანეში","არა, რადგან ის დაგუბებული მდინარის წყალია","დიახ, ბოსფორის გავლით"],1,()=>{S.st=3;render()},"თბილისის ზღვა მდინარე ივრის დაგუბებით შექმნილი წყალსაცავია. მასზე სრუტე ან არხი არ არის, ამიტომ გემით ოკეანემდე ვერ მიხვალ."):s==3?"<p>🌍 ზღვა ოკეანის ნაწილია: ზღვიდან ყოველთვის გახვალ ოკეანეში. გამონაკლისია კასპიის ზღვა (ტბაა) და თბილისის ზღვა (წყალსაცავი).</p>"+doneBar():""}</div>`}
+function mv(x,y){S.sp=[x,y];E("ship").style.transform=`translate(${x}px,${y}px)`}
+function go(i){const m=E("ms");if(i!=S.wp){m.textContent="ჯერ დააჭირე წერტილს №"+S.wp+" ("+WP[S.wp][2]+")!";return}
+ mv(WP[i][0],WP[i][1]);S.wp++;if(i==5){m.textContent="🎉 გემი ატლანტის ოკეანეშია!";setTimeout(()=>{S.st=1;render()},1500)}else{m.textContent="მშვენივრად! შემდეგი: №"+S.wp+" ("+WP[S.wp][2]+")"}}
+function casp(){const s=E("ship");s.style.transition="none";mv(440,125);void s.getBoundingClientRect();s.style.transition="";setTimeout(()=>mv(496,125),80);
+ setTimeout(()=>{E("qa").innerHTML="<h3>🚧 ჩიხია! გასასვლელი არ არის! რატომ?</h3>"+ch(["იმიტომ, რომ კასპიის ზღვა სინამდვილეში ტბაა და ოკეანეს არ უკავშირდება","იმიტომ, რომ კასპიაში ძლიერი ქარია","იმიტომ, რომ გემი ძალიან პატარაა"],0,()=>{S.st=2;render()},"კასპიის ზღვა ყველა მხრიდან ხმელეთითაა გარშემორტყმული და მისგან ოკეანისკენ არც ერთი სრუტე არ მიდის — ამიტომ ის ტბაა. ზღვა კი ყოველთვის ოკეანეს უკავშირდება.")},1300)}
+/* M4 */
+const OC=["ჩრდილოეთის ყინულოვანი ოკეანე","ატლანტის ოკეანე","ინდოეთის ოკეანე","წყნარი ოკეანე"];
+const CT=["ევროპა","აზია","აფრიკა","ჩრდილოეთ ამერიკა","სამხრეთ ამერიკა","ავსტრალია","ანტარქტიდა"],CC=["#ff6b6b","#ffd43b","#da77f2"],CN=["შიდა ზღვა","განაპირა ზღვა","კუნძულთშორისი ზღვა"];
+/* [სახელი,კატეგორია,კონტინენტები,გრძედი,განედი,rx,ry,ფართობი,სიღრმე,მარილიანობა,ფაქტი,ფაუნა,ფლორა,ოკეანე,M4,ახსნა] */
+const SEAS=[
+["შავი ზღვა",0,[0,1],34,43.5,7,2.5,"422 000","2 212","17–18","მისი ღრმა წყლის დაახლოებით 90% ჟანგბადს მოკლებულია და წყალბადის სულფიდს შეიცავს, ამიტომ სიცოცხლე მხოლოდ ზედა ~150–200 მეტრშია.","დელფინები, კეფალი, ხამსა, კიბორჩხალები","ზღვის ბალახი ზოსტერა, წითელი და ყავისფერი წყალმცენარეები",1,1,"ის ევროპასა და აზიას შორისაა და ბოსფორისა და გიბრალტარის გავლით ატლანტის ოკეანეს უკავშირდება"],
+["ხმელთაშუა ზღვა",0,[0,1,2],18,35,13,3.5,"2 500 000","5 267","36–39","სახელი ნიშნავს „ხმელეთებს შორის“: ის ევროპას, აზიასა და აფრიკას შორისაა.","ზღვის კუ, მონაზონი სელაპი, ტუნა, დელფინები","პოსიდონიის ზღვის ბალახის მდელოები",1,1,"ის გიბრალტარის სრუტით ატლანტის ოკეანეს უკავშირდება"],
+["ბალტიის ზღვა",0,[0],19,58.5,4,2.5,"377 000","459","5–8","ძალიან ცოტა მარილს შეიცავს, რადგან ბევრი მდინარე ჩაედინება და ოკეანესთან სრუტეები ვიწროა; ზამთარში ნაწილობრივ იყინება.","ქაშაყი, ორაგული, ნაცრისფერი სელაპი","ბუშტოვანი ფუკუსი (ყავისფერი წყალმცენარე)",1,0,""],
+["წითელი ზღვა",0,[1,2],38,20,2,7,"438 000","2 211","40–41","ზღვა წითელია არა ყოველთვის, მაგრამ წყალში გამრავლებული წვრილი წყალმცენარეები დროდადრო მოწითალო ელფერს აძლევს; ის ერთ-ერთი ყველაზე მარილიანი ზღვაა.","მარჯნის რიფის თევზები, ზვიგენები, დუგონგი","მარჯნის რიფები, მანგროები",2,0,""],
+["თეთრი ზღვა",0,[0],38,65.3,3,1.2,"90 000","343","24–30","ზამთარში დიდი ნაწილი იყინება — სახელიც თოვლ-ყინულს უკავშირდება; ბარენცის ზღვის ყურეა.","ბელუგა ვეშაპი, ქაშაყი, სელაპი","ზღვის კომბოსტო (ლამინარია)",0,1,"ის ბარენცის ზღვიდან შემოსული ყურეა და ჩრდილოეთის ყინულოვან ოკეანეს უკავშირდება"],
+["ბარენცის ზღვა",1,[0],42,73,10,3,"1 400 000","600","34–35","ატლანტიკიდან მოსული თბილი დინების გამო ჩრდილოეთში მდებარეობის მიუხედავად დიდი ნაწილი ზამთარშიც უყინავია.","ვეშაპები, თეთრი დათვი ნაპირებთან, ქაშაყი","ზღვის კომბოსტო, ყინულოვანი წყალმცენარეები",0,1,"ის ევროპის ჩრდილოეთ სანაპიროსთანაა და ჩრდილოეთის ყინულოვანი ოკეანის ნაწილია"],
+["ჩრდილოეთის ზღვა",1,[0],3,56,5,4,"575 000","700","32–35","ფსკერქვეშ ნავთობსა და გაზს მოიპოვებენ, ზედაპირზე კი ქარის დიდი ელექტროსადგურებია.","ქაშაყი, სელაპი, თოლიები","ზღვის ბალახი, წყალმცენარეები",1,1,"ის ევროპის დასავლეთითაა და ატლანტის ოკეანის ნაწილია"],
+["არაბეთის ზღვა",1,[1,2],65,15,10,7,"3 860 000","4 652","35–37","მუსონური ქარები ზაფხულსა და ზამთარში მიმართულებას იცვლის — ძველი მეზღვაურები ამ ქარებით გეგმავდნენ რეისებს.","ვეშაპები, ზვიგენები, ზღვის კუები","ფიტოპლანქტონი, წყალმცენარეები",2,1,"ის ინდოეთსა და არაბეთის ნახევარკუნძულს შორისაა — ინდოეთის ოკეანის ნაწილია"],
+["ყვითელი ზღვა",1,[1],123,36,3,3.5,"380 000","106","31–33","მდინარეებით ჩამოტანილი ყვითელი ლოსი წყალს ყვითლად ღებავს; ზღვა ძალიან თავთხელია.","კიბორჩხალები, მედუზები, სელაპები","წყალმცენარეები (საკვებადაც იყენებენ)",3,1,"ის აზიის აღმოსავლეთ სანაპიროსთანაა და წყნარი ოკეანის ნაწილია"],
+["ოხოტის ზღვა",1,[1],150,55,7,4,"1 583 000","3 372","32–33","ზამთარში დიდი ნაწილი იყინება, ზაფხულში კი ძალიან მდიდარია თევზითა და კიბორჩხალებით.","ორაგული, ორკა, სელაპები, კიბორჩხალები","ლამინარია (ზღვის კომბოსტო)",3,1,"ის რუსეთის შორეულ აღმოსავლეთშია, კამჩატკასთან — წყნარი ოკეანის ნაწილია"],
+["კარიბის ზღვა",1,[3,4],-75,15,10,4,"2 754 000","7 686","35–36","კუნძულების რკალითაა შემოსაზღვრული და ოდესღაც მეკობრეების საყვარელი ადგილი იყო.","მარჯნის თევზები, ზღვის კუ, მანატი","მარჯნები, ზღვის ბალახი, მანგროები",1,1,"ის ამერიკებს შორისაა და ატლანტის ოკეანეს ებჯინება"],
+["ბანდას ზღვა",2,[1],127,-5.5,5,3,"695 000","7 440","34","ინდონეზიის კუნძულებითაა გარშემორტყმული და ფსკერზე ძალიან ღრმა ქვაბულებია.","მარჯნის თევზები, ზვიგენები, დელფინები","მარჯნის რიფები",3,0,""],
+["ჯავის ზღვა",2,[1],110,-4.5,6,2,"320 000","საშუალოდ ~46","32–34","კუნძულებს შორის თავთხელი ზღვაა, სადაც თევზის უამრავი სახეობა ცხოვრობს.","თევზები, ზღვის კუები, მარჯნები","ზღვის ბალახი, მანგროები",3,0,""],
+["მარჯნის ზღვა",1,[5],155,-18,9,6,"4 791 000","9 140","35","აქაა დიდი ბარიერული რიფი — ცოცხალი ორგანიზმებისგან შექმნილი უდიდესი ნაგებობა.","მარჯნები, კლოუნი თევზი, ზღვის კუები, ზვიგენები","მარჯნის წყალმცენარეები, ზღვის ბალახი",3,0,""],
+["ვედელის ზღვა",1,[6],-45,-72,12,3,"~2 800 000","~4 000","34","ანტარქტიდასთანაა და წლის დიდ ნაწილს ყინულით იფარება; მისი წყალი ერთ-ერთი ყველაზე გამჭვირვალეა.","პინგვინები, სელაპები, კრილი, ვეშაპები","ყინულის წყალმცენარეები (მათ ეყრდნობა კრილი)",1,0,""]];
+const pl=a=>{let s="";for(let i=0;i<a.length;i+=2)s+=((a[i]+180)*2.2222).toFixed(1)+","+((90-a[i+1])*2.2222).toFixed(1)+" ";return s};
+const LDP=[["#8ce99a",[-9,37,-9,43,-2,43.5,-4.5,48.5,2,51,8,54,8,57,10.5,57.5,10,54.5,14,54,20,54.5,21,57,24,59.5,30,60,22,60.5,21,63,25,65.5,18,63,17,60,16,57,13,55.5,12,57.5,11,59,5,59,6,62,15,68,25,71,33,70,41,67.5,37,66,34,64.5,40,64.7,44,66.2,45,68,60,70,80,73,105,77,130,72,160,70,180,68,180,65,170,60,164,58,162,55,158,52,156.5,51,156,55,157,59.5,143,59,135,54,141,52,140,48,130,42,129,35,126,38,122,40,121,37,119,35,122,30,120,25,110,21,108,17,109,12,105,9,100,13,101,3,104,1,98,8,98,16,92,22,88,22,80,15,77,8,73,17,70,21,67,25,57,26,56,27,50,30,48,30,52,24,56,25,59,22,52,16,43,13,39,21,35,28,33,31,35,34,36,36,30,36.5,27,37,26,40,29,41,41,41,39,44,37,45,34,45,33,46,30,46,28,44,28,41.5,24,40,23,37,19,40,19,42,13,45.5,16,41,18,40,16,38,12,42,8,44,3,43,0,39,-4.5,36.6,-6,36.6]],
+["#e9c46a",[-17,15,-17,21,-10,30,-9,33,-5.5,35.5,-1,35.5,10,37,11,33,20,31,30,31,32.5,30.5,33.5,27,35,24,37,21,38.5,18,41,14,43,12,51,12,46,3,40,-3,39,-10,40,-15,35,-24,32,-28,27,-34,20,-35,18,-32,12,-17,14,-9,9,-1,9,4,5,6,-8,4,-13,8]],
+["#74c69d",[-168,66,-162,70,-140,70,-125,70,-95,72,-82,68,-80,63,-93,60,-79,55,-78,62,-65,60,-62,56,-56,52,-66,45,-70,42,-76,38,-76,35,-81,31,-80,26,-83,29,-90,30,-97,28,-97,22,-91,19,-87,21,-88,16,-83,15,-83,10,-79,9,-77,8,-80,7,-86,11,-92,14.5,-105,19,-112,29,-115,32,-117,33,-122,37,-124,43,-124,48,-130,55,-140,60,-150,60,-155,57,-165,55,-158,58,-165,62]],
+["#74c69d",[-55,60,-45,60,-20,70,-20,80,-40,83,-60,82,-72,78,-55,70]],
+["#f4a261",[-77,8,-72,12,-62,10,-52,5,-50,0,-35,-5,-39,-14,-41,-22,-48,-26,-53,-34,-58,-38,-65,-41,-65,-47,-68,-53,-72,-52,-75,-47,-73,-37,-71,-30,-70,-18,-76,-14,-81,-5,-80,0,-77,4]],
+["#e76f51",[114,-22,122,-18,130,-12,136,-12,137,-16,142,-11,146,-19,153,-26,151,-34,147,-39,141,-38,135,-35,131,-31.5,124,-33,115,-34]],
+["#e9ecef",[-180,-78,-150,-77,-120,-74,-100,-72,-75,-72,-65,-66,-58,-63.5,-60,-70,-62,-75,-45,-78,-30,-77,-20,-72,-5,-70,30,-69,70,-67,100,-66,140,-67,165,-70,180,-78,180,-90,-180,-90]],
+["#8ce99a",[-5,50,1,51,0,53,-2,57,-5,58.5,-6,56,-3,54]],["#8ce99a",[130,31,134,34,140,35,142,40,141,45,139,38,131,34]],["#e9c46a",[44,-25,48,-25,50,-15,47,-13,44,-17]],
+["#74c69d",[-84,22,-80,23,-74,20,-77,20]],["#74c69d",[-74,19,-69,19.5,-68.5,18.3,-72,18]],
+["#8ce99a",[95,5,104,-5,106,-6,98,1]],["#8ce99a",[109,1,117,7,119,1,116,-4,110,-3]],["#8ce99a",[105,-6,114,-7,114,-8.5,106,-7.5]],["#8ce99a",[119,1,125,1,121,-1,120,-5]],["#8ce99a",[131,-1,141,-3,150,-10,141,-9,135,-4]]];
+const CAS=[47,45,53,47,53,43,54,40,53,37,50,37,49,40,48,42];
+const OL=[["ჩრდილოეთის ყინულოვანი ოკეანე",60,83.5],["ატლანტის ოკეანე",-35,22],["ინდოეთის ოკეანე",80,-25],["წყნარი ოკეანე",-140,0]];
+function wm(vb,inner){const f=vb[2]/48;return `<svg viewBox="${vb.join(" ")}"><rect x="-50" y="-50" width="900" height="500" fill="#1971c2"/>${LDP.map(l=>`<polygon fill="${l[0]}" stroke="#2b6b3a" stroke-width="${f/12}" points="${pl(l[1])}"/>`).join("")}<polygon fill="#74c0fc" stroke="#1864ab" stroke-width="${f/12}" points="${pl(CAS)}"/><g font-size="${f*.8}" font-weight="bold" fill="#fff" text-anchor="middle" opacity=".85">${OL.map(o=>`<text x="${(o[1]+180)*2.2222}" y="${(90-o[2])*2.2222}">${o[0]}</text>`).join("")}</g>${inner}</svg>`}
+function pass(i){const s=SEAS[i];return `<div class="card" style="border:3px solid ${CC[s[1]]}"><h3>🛂 პასპორტი: ${s[0]}</h3><p><b>${CN[s[1]]}</b> • ${OC[s[13]]} • ${s[2].map(c=>CT[c]).join(", ")}</p><p>📐 ფართობი: <b>${s[7]}</b> კმ² &nbsp; ⬇️ მაქს. სიღრმე: <b>${s[8]}</b> მ &nbsp; 🧂 მარილიანობა: <b>${s[9]}</b> ‰</p><p>💡 ${s[10]}</p><p>🐟 ფაუნა: ${s[11]}</p><p>🌿 ფლორა: ${s[12]}</p><button class="btn" onclick="S.v='draw';D.sea=${i};render()">🎨 ახსნა და დახატვა</button></div>`}
+const XY=s=>[(s[3]+180)*2.2222,(90-s[4])*2.2222];
+function m4(){const ids=SEAS.map((s,i)=>i).filter(i=>SEAS[i][14]),n=Object.keys(S.pl).length;
+ const pins=ids.map(i=>{const s=SEAS[i],[x,y]=XY(s);if(S.pl[i])return `<circle cx="${x}" cy="${y}" r="5" fill="#51cf66" stroke="#fff" stroke-width="1.5"/>`;const on=S.sel===i;return `<g class="pin" onclick="sel(${i})"><circle cx="${x}" cy="${y}" r="${on?10:6}" fill="#ffe066" stroke="#e8590c" stroke-width="2.5"/>${on?`<text x="${x}" y="${y-14}" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff" stroke="#000" stroke-width=".5">${s[0]}</text>`:""}</g>`}).join("");
+ return `<div class="card"><h2>მისია 4: ნახევარსფეროების დეტექტივი</h2><p>აირჩიე ზღვა (ბარათზე ან რუკის მანათობელ წერტილზე), იპოვე რუკაზე და მიაკუთვნე ოკეანეს.</p>${wm([0,0,800,400],pins)}<p>${ids.map(i=>S.pl[i]?"":`<button class="btn chip ${S.sel===i?"s":""}" onclick="sel(${i})">${SEAS[i][0]}</button>`).join("")}</p><div id="ms" style="font-weight:700">${S.msg}</div><div class="row">${OC.map((o,k)=>`<div class="card" style="margin:0;border:3px dashed #339af0"><button class="btn" style="width:100%" onclick="put(${k})">${o}</button>${ids.map(i=>S.pl[i]&&SEAS[i][13]==k?`<div>✅ ${SEAS[i][0]}</div>`:"").join("")}</div>`).join("")}</div>${S.last!==null?pass(S.last):""}${n==9?doneBar():""}</div>`}
+function sel(i){S.sel=i;S.msg="არჩეულია: "+SEAS[i][0]+" — ახლა დააჭირე ოკეანეს";render()}
+function put(k){if(S.sel===null){S.msg="ჯერ აირჩიე ზღვა!";render();return}const s=SEAS[S.sel];if(s[13]==k){S.pl[S.sel]=1;S.last=S.sel;S.msg="✅ სწორია! "+s[0]+" — "+OC[k]+"ს ეკუთვნის";S.sel=null}else{S.wrong++;S.msg="❌ არა, "+s[0]+" სხვა ოკეანეს ეკუთვნის. 💡 "+s[15]}render()}
+/* M5 */
+const QZ=[["რა განსხვავებაა ოკეანესა და ზღვას შორის?",["ოკეანე უზარმაზარი წყლის სივრცეა, ზღვა კი მისი ნაწილია, ხმელეთშია შეჭრილი","ოკეანე მტკნარია, ზღვა მარილიანი","განსხვავება არ არის"]],["რომელ ორ „ზღვას“ შორის მდებარეობს საქართველო?",["შავსა და კასპიის","თეთრსა და შავს","არაბეთსა და ყვითელს"]],["რაზე მიგვითითებს სახელი „ხმელთაშუა ზღვა“?",["ზღვა ხმელეთებს (ევროპას, აფრიკასა და აზიას) შორისაა","ზღვა უდაბნოშია","ზღვა მთაში მდებარეობს"]],["რას იყენებდნენ ძველად ზღვაოსნები ზღვის სიღრმის გასაზომად?",["ლოტს — თოკზე გამობმულ სიმძიმეს","მზის საათს","მარცვლეულს"]]];
+const QX=["ოკეანე უზარმაზარი წყლის სივრცეა, ზღვა კი მისი უფრო პატარა ნაწილია, რომელიც ხმელეთშია შეჭრილი.","საქართველოს დასავლეთით შავი ზღვაა, აღმოსავლეთით კი კასპიის ზღვა (ის სინამდვილეში ტბაა).","ხმელთაშუა — ე.ი. „ხმელეთებს შორის“: ზღვა ევროპას, აზიასა და აფრიკას შორისაა.","სიღრმეს ლოტით ზომავდნენ — თოკზე გამობმული სიმძიმით, რომელსაც ფსკერამდე უშვებდნენ."];function m5(){const q=QZ[S.q];return `<div class="card"><h2>მისია 5: კაპიტნის საბოლოო გამოცდა</h2><p>კითხვა ${S.q+1} / 4</p><h3>${q[0]}</h3>${ch(q[1],0,()=>S.q<3?(S.q++,render()):next(),QX[S.q])}</div>`}
+function cert(){const sc=Math.max(0,100-S.wrong*5);return `<div class="card cert"><div style="font-size:3.1rem">🏅🌊🏅</div><h1>ახალგაზრდა ზღვაოსნის სერტიფიკატი</h1><p>ამით ადასტურებენ, რომ</p><h2 style="font-size:2rem">${S.av} ${esc(S.n)}</h2><p>წარმატებით დაასრულა ექსპედიცია ზღვებში!</p><div style="font-size:2.1rem">${BI.join(" ")}</div><p>${BN.join(" • ")}</p><h2>საბოლოო ქულა: ${sc} / 100</h2><button class="btn" onclick="init();render()">🔄 თავიდან დაწყება</button></div>`}
+/* ატლასი */
+const ZB=[[-180,-90,180,90],[-15,30,60,75],[30,-15,150,65],[-20,-37,55,38],[-170,5,-50,75],[-85,-57,-30,14],[100,-45,170,-5],[-180,-90,-10,-60]];
+const CD=["🔴 შიდა ზღვა ხმელეთშია ღრმად შეჭრილი და ოკეანესთან ვიწრო სრუტეებით (გიბრალტარი, ბოსფორი) უკავშირდება.","🟡 განაპირა ზღვა ხმელეთის კიდეზეა და ოკეანისგან ნაკლებადაა გამოყოფილი — ხშირად ნახევარკუნძული ან კუნძულები ჰყოფს.","🟣 კუნძულთშორისი ზღვა კუნძულთა ჯგუფებს შორისაა."];
+function atlas(){const b=ZB[S.ct+1],vb=[(b[0]+180)*2.2222,(90-b[3])*2.2222,(b[2]-b[0])*2.2222,(b[3]-b[1])*2.2222],f=vb[2]/48;
+ const ok=s=>(S.cat<0||s[1]==S.cat)&&(S.ct<0||s[2].includes(S.ct));
+ const inn=SEAS.map((s,i)=>{const [x,y]=XY(s);return `<g onclick="S.as=${i};render()" style="cursor:pointer" opacity="${ok(s)?1:.2}"><ellipse cx="${x}" cy="${y}" rx="${s[5]*2.2222}" ry="${s[6]*2.2222}" fill="${CC[s[1]]}" fill-opacity=".55" stroke="${S.as===i?"#fff":CC[s[1]]}" stroke-width="${f/8}"/><circle cx="${x}" cy="${y}" r="${f*.45}" fill="#fff" stroke="#e8590c" stroke-width="${f/8}"/><text x="${x}" y="${y-f*.8}" font-size="${f}" font-weight="bold" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="${f/30}">${s[0]}</text></g>`}).join("");
+ const tb=(t,on,js)=>`<button class="tab ${on?"on":""}" onclick="${js};render()">${t}</button>`;
+ return `<div class="card"><h2>📖 ზღვების ატლასი</h2><p>აირჩიე კონტინენტი და კატეგორია, შემდეგ დააჭირე ზღვას — გამოჩნდება მისი პასპორტი.</p><div>${["🌍 მსოფლიო",...CT].map((c,i)=>tb(c,S.ct==i-1,"S.ct="+(i-1))).join("")}</div><div>${[["🌐 ყველა",-1],["🔴 შიდა",0],["🟡 განაპირა",1],["🟣 კუნძულთშორისი",2]].map(c=>tb(c[0],S.cat==c[1],"S.cat="+c[1])).join("")}</div><p>${S.cat<0?"ფერები: 🔴 შიდა • 🟡 განაპირა • 🟣 კუნძულთშორისი":CD[S.cat]}</p>${wm(vb,inn)}${S.as!==null?pass(S.as):"<p>👆 დააჭირე ზღვას რუკაზე</p>"}<small>რუკა გამარტივებულია, მონაცემები დამრგვალებულია — დამატებით გადაამოწმეთ ატლასში.</small></div>`}
+/* ბონუს-სიმულაცია */
+let EC,ET;
+function eco(){clearInterval(ET);EC={p:60,f:50,d:30,P:10,fi:20,cl:40,t:0};return `<div class="card"><h2>🎮 ბონუსი: ეკოსისტემის დამცველი</h2><p>60 წამი დაიცავი ბალანსი: <b>პლანქტონი → თევზი → დელფინი</b>. ზედმეტი თევზჭერა და დაბინძურება ჯაჭვს ანგრევს; ნავთობის დაღვრისას გაწმენდა გაზარდე. წაგება: რომელიმე ბინადარი 10%-ზე ნაკლებია.</p><div class="row"><div id="eb"></div><div><label>🎣 თევზჭერა: <b id="fv">20</b>%</label><input type="range" min="0" max="100" value="20" oninput="EC.fi=+this.value;E('fv').textContent=this.value"><label>🧹 გაწმენდა: <b id="cv">40</b>%</label><input type="range" min="0" max="100" value="40" oninput="EC.cl=+this.value;E('cv').textContent=this.value"><button class="btn" onclick="ecoGo()">▶️ დაწყება</button><div id="em" style="font-weight:700"></div></div></div></div>`}
+function ecoDraw(){const e=EC;E("eb").innerHTML=`<div>⏱️ ${60-Math.floor(e.t/2)} წმ</div>`+[["☁️ დაბინძურება",e.P,"#868e96"],["🌱 პლანქტონი",e.p,"#40c057"],["🐟 თევზი",e.f,"#339af0"],["🐬 დელფინები",e.d,"#845ef7"]].map(x=>`<div>${x[0]}: ${Math.round(x[1])}%<div class="pb" style="background:#ced4da"><i style="width:${x[1]}%;background:${x[2]}"></i></div></div>`).join("")}
+function ecoGo(){Object.assign(EC,{p:60,f:50,d:30,P:10,t:0});clearInterval(ET);E("em").textContent="";ecoDraw();ET=setInterval(ecoTick,500)}
+function ecoTick(){if(!E("eb")){clearInterval(ET);return}const e=EC,cl=v=>Math.min(100,Math.max(1,v));e.t++;
+ if(e.t==30||e.t==80){e.P+=30;E("em").textContent="🛢️ ნავთობის დაღვრა! გაზარდე გაწმენდა!"}
+ e.P=Math.min(100,Math.max(0,e.P+1.2-e.cl*.025));
+ e.p=cl(e.p+.15*e.p*(1-e.p/100)*(1-e.P/100)-.0012*e.f*e.p);
+ e.f=cl(e.f+.0022*e.f*e.p-.05*e.f-.0005*e.fi*e.f);
+ e.d=cl(e.d+.0018*e.d*e.f-.05*e.d-.0004*e.P*e.d);ecoDraw();
+ const lo=e.p<10?"პლანქტონი გაქრა — დაბინძურება ძალიან მაღალი იყო":e.f<10?"თევზი გაქრა — თევზჭერა ან დაბინძურება ზედმეტი იყო":e.d<10?"დელფინებს საკვები აკლდათ — ჯაჭვი ქვემოდან ირღვევა":"";
+ if(lo){clearInterval(ET);E("em").textContent="💔 წააგე: "+lo+". სცადე თავიდან!"}else if(e.t>=120){clearInterval(ET);E("em").textContent="🏆 გაიმარჯვე! ბალანსი შეინარჩუნე — ყველა ბინადარი გადარჩა!"}}
+const nav=()=>`<div style="text-align:right;margin-bottom:6px">${S.v?`<button class="btn" onclick="S.v=null;clearInterval(ET);render()">↩ დაბრუნება</button>`:`<button class="btn" onclick="S.v='atlas';render()">📖 ატლასი</button><button class="btn" onclick="S.v='cmp';render()">🧭 კომპასი</button><button class="btn" onclick="S.v='draw';render()">🎨 დაფა</button><button class="btn" onclick="S.v='salt';render()">🧪 მარილი</button><button class="btn" onclick="S.v='lt';render()">🔦 ფერები სიღრმეში</button><button class="btn" onclick="S.v='build';render()">🏝️ კონსტრუქტორი</button><button class="btn" onclick="S.v='port';render()">🛂 პორტის ინსპექტორი</button><button class="btn" onclick="S.v='eco';render()">🎮 ბონუს-სიმულაცია</button>`}</div>`;
+/* კომპასი */
+const DN8=["ჩრდილოეთი","ჩრდილო-აღმოსავლეთი","აღმოსავლეთი","სამხრეთ-აღმოსავლეთი","სამხრეთი","სამხრეთ-დასავლეთი","დასავლეთი","ჩრდილო-დასავლეთი"];let C=null;
+const LV=[{s:[1,4],p:[6,1],i:[[3,3],[4,2],[2,1]]},{s:[6,5],p:[1,1],i:[[4,4],[3,2],[2,3]]},{s:[0,0],p:[7,5],i:[[3,1],[4,3],[5,4],[2,2]]}];
+const dn=(dx,dy)=>Math.round(((Math.atan2(dx,-dy)*180/Math.PI+360)%360)/45)%8;
+function cmpInit(l){const L=LV[l];C={lv:l,x:L.s[0],y:L.s[1],ph:0,msg:""}}
+function hdg(v){E("ar").setAttribute("transform",`rotate(${v} 100 100)`);E("hv").textContent=v+"° — "+DN8[Math.round(v/45)%8]}
+function sea(){const L=LV[C.lv];let g="";for(let i=1;i<8;i++)g+=`<line x1="${i*50}" y1="0" x2="${i*50}" y2="300" stroke="#fff" opacity=".25"/>`;for(let j=1;j<6;j++)g+=`<line x1="0" y1="${j*50}" x2="400" y2="${j*50}" stroke="#fff" opacity=".25"/>`;
+ const t=(e,x,y)=>`<text x="${x*50+25}" y="${y*50+35}" font-size="30" text-anchor="middle">${e}</text>`;
+ return `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#4dabf7"/>${g}${L.i.map(i=>t("🏝️",i[0],i[1])).join("")}${t("⚓",L.p[0],L.p[1])}${t(S.av,C.x,C.y)}<g font-size="13" font-weight="bold" fill="#fff" text-anchor="middle"><circle cx="365" cy="38" r="26" fill="#0a4a8a" stroke="#fff"/><text x="365" y="21">ჩ</text><text x="388" y="43">ა</text><text x="365" y="65">ს</text><text x="342" y="43">დ</text><polygon points="365,24 360,38 370,38" fill="#e03131"/></g></svg>`}
+function cmp(){if(!C)cmpInit(0);const e=LV[C.lv],ans=dn(e.p[0]-e.s[0],e.p[1]-e.s[1]),op=[DN8[1],DN8[7],DN8[3],DN8[5]];
+ return `<div class="card"><h2>🧭 კომპასის სიმულაცია</h2><div class="row"><div><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#0a4a8a" stroke-width="6"/><g font-weight="bold" font-size="18" text-anchor="middle" fill="#0a4a8a"><text x="100" y="30" fill="#e03131">ჩ</text><text x="176" y="106">ა</text><text x="100" y="184">ს</text><text x="24" y="106">დ</text></g><g id="ar"><polygon points="100,38 90,100 110,100" fill="#e03131"/><polygon points="100,162 90,100 110,100" fill="#868e96"/></g></svg></div><div><p>გადაწიე სლაიდერი — წითელი ისარი გემის მიმართულებას აჩვენებს:</p><input type="range" min="0" max="359" value="0" oninput="hdg(+this.value)"><h3 id="hv">0° — ჩრდილოეთი</h3><p>ჩ — ჩრდილოეთი, ა — აღმოსავლეთი, ს — სამხრეთი, დ — დასავლეთი. სხვა მიმართულებები მათ შორისაა.</p></div></div></div><div class="card"><h2>⚓ მისია: მიაღწიე პორტს</h2><p>დონე ${C.lv+1} / 3. ზემოთ — ჩრდილოეთი, მარჯვნივ — აღმოსავლეთი.</p>${sea()}`+(C.ph==0?`<h3>რომელი მიმართულებითაა პორტი (⚓) შენი გემიდან?</h3>`+ch(op,op.indexOf(DN8[ans]),()=>{C.ph=1;render()},"ზემოთ — ჩრდილოეთი, მარჯვნივ — აღმოსავლეთი, ქვემოთ — სამხრეთი, მარცხნივ — დასავლეთი. შეადარე გემისა და პორტის მდებარეობა: პორტი რომელ ორ მხარესაა?"):C.ph==1?`<div style="text-align:center"><button class="btn" onclick="cmv(0,-1)">⬆️ ჩრდილოეთით</button><br><button class="btn" onclick="cmv(-1,0)">⬅️ დასავლეთით</button><button class="btn" onclick="cmv(1,0)">აღმოსავლეთით ➡️</button><br><button class="btn" onclick="cmv(0,1)">⬇️ სამხრეთით</button></div><p style="font-weight:700">${C.msg}</p>`:C.ph==2?`<div class="done">🎉 პორტს მიაღწიე! <button class="btn" onclick="cmpNext()">${C.lv<2?"შემდეგი დონე":"დასრულება"} ➜</button></div>`:`<div class="done">🏆 კომპასის ნამდვილი ოსტატი ხარ! <button class="btn" onclick="cmpInit(0);render()">🔄 თავიდან</button></div>`)+`</div>`}
+function cmv(dx,dy){const L=LV[C.lv],x=C.x+dx,y=C.y+dy;
+ if(x<0||y<0||x>7||y>5)C.msg="🌊 ზღვის კიდეა — აირჩიე სხვა მიმართულება";
+ else if(L.i.some(i=>i[0]==x&&i[1]==y))C.msg="🏝️ კუნძულია! გვერდი აუარე — სცადე სხვა მიმართულება";
+ else{C.x=x;C.y=y;C.msg="";if(x==L.p[0]&&y==L.p[1])C.ph=2}
+ render()}
+function cmpNext(){if(C.lv<2)cmpInit(C.lv+1);else C.ph=3;render()}
+/* დაფა */
+let D={sea:0,col:"#e03131",sz:6,tool:"pen",st:"🐟"};
+const COL=["#e03131","#f08c00","#fcc419","#2f9e44","#1971c2","#9c36b5","#ffffff","#000000"];
+const STS=["🐟","🐬","🐢","🦈","🐙","🦀","🪼","🐧","🦭","🐋","c:b","c:m","c:t"];
+const STN={"c:b":"🪸 ტოტიანი მარჯანი","c:m":"🧠 ტვინისებრი მარჯანი","c:t":"🍄 მაგიდისებრი მარჯანი"};
+const dep=i=>parseInt(SEAS[i][8].replace(/\D/g,""))||100;
+function dbg(i){const t=Math.min(1,dep(i)/3000),a=mix([150,225,240],[20,70,150],t),b=mix([60,170,200],[5,20,70],t);return `linear-gradient(transparent 90%,#e5c07b 90%),linear-gradient(rgb(${a}),rgb(${b}))`}
+function dinfo(i){const s=SEAS[i];return `<h3>🌊 ${s[0]} — ვინ ცხოვრობს აქ?</h3><p>🌍 <b>გარემო:</b> ${CN[s[1]]}, სიღრმე ${s[8]} მ, მარილიანობა ${s[9]} ‰. ${dep(i)<=200?"წყალი თავთხელია: მზის სინათლე ფსკერამდე აღწევს და სიცოცხლე ბევრია.":"სიღრმეში სინათლე სუსტდება და ფსკერთან ბნელა, ამიტომ ცხოველთა უმეტესობა ზედა, ნათელ წყალშია."}</p><p>🐟 <b>ცხოველები:</b> ${s[11]}</p><p>🌿 <b>მცენარეები და წყალმცენარეები:</b> ${s[12]}</p><p>💡 ${s[10]}</p><p>🎨 <b>დახატე:</b> სად ცხოვრობს თითოეული — ზედაპირთან, შუა წყალში თუ ფსკერზე?</p>`}
+function coralLesson(){let d="",tn="";for(let i=0;i<5;i++)d+=`<circle cx="${215+i*20}" cy="168" r="6" fill="#ff8fa3"/>`;for(let i=0;i<6;i++)d+=`<circle cx="${203+i*21}" cy="188" r="6" fill="#ff8fa3"/>`;
+ for(let i=0;i<7;i++){const x=72+i*6;tn+=`<line x1="${x}" y1="112" x2="${x+(i-3)*7}" y2="88" stroke="#ff6b81" stroke-width="3" stroke-linecap="round"/>`}
+ return `<p><b>🐾 მარჯანი ცხოველია, არა ბალახი!</b> ქვემოთ მარცხნივ ერთი პატარა ცხოველი (პოლიპი) ჩანს, მარჯვნივ — ბევრი პოლიპი ერთად.</p><svg viewBox="0 0 360 220" style="background:#a5d8ff;max-width:480px"><path d="M60,200 L70,148 L110,148 L120,200Z" fill="#e9ecef" stroke="#868e96" stroke-width="2"/><rect x="72" y="110" width="36" height="40" rx="8" fill="#ff8fa3"/>${tn}<ellipse cx="90" cy="112" rx="8" ry="3" fill="#7a1f2b"/><circle cx="82" cy="128" r="3.5" fill="#40c057"/><circle cx="98" cy="135" r="3.5" fill="#40c057"/><circle cx="88" cy="142" r="3.5" fill="#40c057"/><path d="M190,205 Q255,80 335,205Z" fill="#ced4da" stroke="#868e96" stroke-width="2"/>${d}<g font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">${[[90,70,1],[135,132,2],[90,190,3],[262,120,4]].map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="11" fill="#e8590c"/><text x="${b[0]}" y="${b[1]+5}">${b[2]}</text>`).join("")}</g></svg><ol><li>🐙 ტენტაკლები — პოლიპი მათით იჭერს საკვებს (ცხოველივით!)</li><li>🟢 შიგნით პატარა მწვანე წყალმცენარეები ცხოვრობენ — ისინი მარჯანს ფერსა და საკვებს აძლევენ</li><li>🪨 კირქვის ჩონჩხი — ქვასავით მაგარია, პოლიპი თავად ქმნის</li><li>🏝️ ათასობით პოლიპი ერთად ქმნის რიფს</li></ol><p>✏️ <b>დახატვისას:</b> რიფი ბალახივით თხელი ღეროები არ არის — ის ქვისებრი ბორცვები, ტოტები ან „მაგიდებია“, ზედ პატარა წერტილებით (პოლიპებით). სცადე მარჯნის შტამპები დაფაზე!</p><h4>მარჯანი მცენარეა თუ ცხოველი?</h4>${ch(["ცხოველი — პატარა პოლიპები","მცენარე, რადგან ბალახს ჰგავს","ქვაა, ცოცხალი არ არის"],0,()=>{E("fb").textContent="✅ სწორია! 🪸 რიფი ცხოველების კოლონიაა!"},"მარჯანი ბალახს ჰგავს მხოლოდ გარედან, სინამდვილეში კი ცოცხალი ცხოველებია, რომლებიც ტენტაკლებით ნადირობენ და ქვასავით ჩონჩხს ქმნიან.")}`}
+function draw(){const s=SEAS[D.sea],coral=/მარჯან/.test(s[10]+s[11]+s[12]);
+ return `<div class="card"><h2>🎨 ზღვის ბინადრების დაფა</h2><label>აირჩიე ზღვა: <select onchange="dsea(+this.value)" style="font:inherit;padding:6px;border-radius:8px">${SEAS.map((x,i)=>`<option value="${i}" ${i==D.sea?"selected":""}>${x[0]}</option>`).join("")}</select></label><div id="dinfo">${dinfo(D.sea)}</div><details ${coral?"open":""}><summary><b>🪸 რა არის მარჯნის რიფი? (დააჭირე)</b></summary>${coralLesson()}</details><p><b>🖌️ ხელსაწყოები</b> — ახლა: <b id="tt">✏️ ხატვა</b></p><div>${COL.map(c=>`<button class="tab sw" aria-label="ფერი" style="background:${c}" onclick="D.col='${c}';D.tool='pen';tt()"></button>`).join("")} <button class="tab" onclick="D.tool='pen';tt()">✏️ ფანქარი</button><button class="tab" onclick="D.tool='er';tt()">🧽 საშლელი</button><button class="tab" onclick="E('cv').getContext('2d').clearRect(0,0,640,380)">🗑️ გასუფთავება</button> სისქე <input type="range" min="2" max="24" value="${D.sz}" oninput="D.sz=+this.value" style="width:120px"></div><div>შტამპები: ${STS.map(x=>`<button class="tab" onclick="D.tool='st';D.st='${x}';tt()">${STN[x]||x}</button>`).join("")}</div><canvas id="cv" width="640" height="380" style="width:100%;margin-top:8px;border-radius:14px;touch-action:none;background:${dbg(D.sea)}"></canvas></div>`}
+function tt(){E("tt").textContent=D.tool=="pen"?"✏️ ხატვა":D.tool=="er"?"🧽 წაშლა":"შტამპი: "+(STN[D.st]||D.st)}
+function dsea(i){D.sea=i;E("dinfo").innerHTML=dinfo(i);E("cv").style.background=dbg(i)}
+function stamp(x,a,b){x.globalCompositeOperation="source-over";const k=D.st;
+ if(k=="c:b"){x.strokeStyle="#ff7f6e";x.lineWidth=7;x.lineCap="round";const br=(p,q,an,l,d)=>{if(d>3)return;const u=p+Math.cos(an)*l,v=q+Math.sin(an)*l;x.beginPath();x.moveTo(p,q);x.lineTo(u,v);x.stroke();br(u,v,an-.5,l*.7,d+1);br(u,v,an+.5,l*.7,d+1)};br(a,b+20,-Math.PI/2,28,0)}
+ else if(k=="c:m"){x.fillStyle="#ffb3c1";x.beginPath();x.arc(a,b,28,0,7);x.fill();x.strokeStyle="#e5989b";x.lineWidth=3;for(let j=-1;j<=1;j++){x.beginPath();x.arc(a,b+j*10,14,0,Math.PI,j%2==0);x.stroke()}}
+ else if(k=="c:t"){x.fillStyle="#adb5bd";x.fillRect(a-5,b,10,30);x.fillStyle="#f4a261";x.beginPath();x.ellipse(a,b,34,10,0,0,7);x.fill();x.fillStyle="#fff";for(let i=-3;i<=3;i++){x.beginPath();x.arc(a+i*9,b-1+(i%2),2,0,7);x.fill()}}
+ else{x.font="44px serif";x.textAlign="center";x.fillText(k,a,b+14)}}
+function dinit(){const c=E("cv"),x=c.getContext("2d");let on=0,lx,ly;
+ const P=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ const ln=(a,b,u,v)=>{x.globalCompositeOperation=D.tool=="er"?"destination-out":"source-over";x.strokeStyle=D.col;x.lineWidth=D.tool=="er"?D.sz*2:D.sz;x.lineCap="round";x.beginPath();x.moveTo(a,b);x.lineTo(u,v);x.stroke()};
+ c.onpointerdown=e=>{const[a,b]=P(e);if(D.tool=="st"){stamp(x,a,b);return}on=1;lx=a;ly=b;c.setPointerCapture(e.pointerId);ln(a,b,a,b)};
+ c.onpointermove=e=>{if(!on)return;const[a,b]=P(e);ln(lx,ly,a,b);lx=a;ly=b};
+ c.onpointerup=c.onpointercancel=()=>{on=0}}
+/* მარილიანობა */
+let Z={n:0,sea:1,obj:"sub",y1:null,y2:null,q:0};
+const SW=[["ბალტიის ზღვა",7],["შავი ზღვა",18],["წითელი ზღვა",41],["მკვდარი ზღვა (ტბა)",340]];
+const rho=s=>1000+.7*s,RO={sub:1010,egg:1080},OH=()=>Z.obj=="sub"?24:30;
+function tgt(rf){const ro=RO[Z.obj],h=OH(),bot=234-h;if(rf<=ro)return bot;const fl=60-h*(1-ro/rf);return bot+(fl-bot)*Math.min(1,(rf-ro)/12)}
+const stt=rf=>{const d=rf-RO[Z.obj];return d<=0?"⬇️ იძირება — წყალი საკმარისად მკვრივი არ არის":d<12?"↗️ ამოდის...":"⬆️ ტივტივებს!"};
+function salt(){const sl=Z.n*10,sr=SW[Z.sea][1],rl=rho(sl),rr=rho(sr);if(Z.y1===null){Z.y1=Z.y2=234-OH()}
+ const wc=s=>`rgb(${mix([190,235,250],[60,150,200],Math.min(1,s/150))})`;
+ const ob=(id,cx,y)=>`<g id="${id}" transform="translate(${cx} ${y})">`+(Z.obj=="sub"?`<rect x="-22" y="0" width="44" height="24" rx="10" fill="#fcc419" stroke="#e67700" stroke-width="2"/><circle cx="-6" cy="12" r="5" fill="#a5d8ff" stroke="#e67700"/><rect x="8" y="-8" width="4" height="9" fill="#e67700"/>`:`<ellipse cx="0" cy="15" rx="12" ry="15" fill="#fff3d6" stroke="#c9a227" stroke-width="2"/>`)+`</g>`;
+ const fk=(x0,s)=>`<g transform="translate(${x0} 0)"><rect x="31" y="60" width="138" height="174" fill="${wc(s)}"/><path d="M30,40 V220 Q30,235 45,235 H155 Q170,235 170,220 V40" fill="none" stroke="#6b7a8c" stroke-width="4"/></g>`;
+ let gr="";for(let i=0;i<Z.n*4;i++)gr+=`<circle cx="${40+(i*37)%120}" cy="${226-(i*53)%24}" r="2" fill="#fff"/>`;
+ return `<div class="card"><h2>🧪 რატომ არ იძირება? — მარილიანობის ალქიმია</h2><p>კაიუტაში ორი კოლბაა: მარცხნივ <b>მტკნარი</b> წყალია (თბილისის ზღვა), მარჯვნივ — <b>${SW[Z.sea][0]}</b>. ჩაყარე მარილი მარცხენა კოლბაში და უყურე, რა ემართება ობიექტს!</p><div>ობიექტი: <button class="tab ${Z.obj=="sub"?"on":""}" onclick="Z.obj='sub';Z.y1=Z.y2=null;render()">🚤 წყალქვეშა ნავი</button><button class="tab ${Z.obj=="egg"?"on":""}" onclick="Z.obj='egg';Z.y1=Z.y2=null;render()">🥚 კვერცხი</button></div><div>მარჯვენა კოლბა: ${SW.map((x,i)=>`<button class="tab ${Z.sea==i?"on":""}" onclick="Z.sea=${i};render()">${x[0]}</button>`).join("")}</div><svg viewBox="0 0 400 260" style="background:#fff3e0;margin:8px 0">${fk(0,sl)}${fk(200,sr)}${gr}${ob("o1",100,Z.y1)}${ob("o2",300,Z.y2)}</svg><div class="row"><div><b>მარცხენა:</b> მტკნარი + ${Z.n} კოვზი 🧂<br>მარილიანობა: <b>${sl} ‰</b> • სიმკვრივე ≈ <b>${Math.round(rl)}</b> კგ/მ³<br>${stt(rl)}</div><div><b>მარჯვენა:</b> ${SW[Z.sea][0]}<br>მარილიანობა: <b>${sr} ‰</b> • სიმკვრივე ≈ <b>${Math.round(rr)}</b> კგ/მ³<br>${stt(rr)}</div></div><p style="text-align:center"><button class="btn" onclick="saltAdd()" ${Z.n>=15?"disabled":""}>🥄 ჩაყარე მარილი (+10 ‰)</button><button class="btn" onclick="Z.n=0;Z.q=0;Z.y1=Z.y2=null;render()">♻️ თავიდან</button></p>${Z.obj=="egg"?"<p>🥚 კვერცხს ბევრი მარილი სჭირდება (დაახლ. 115 ‰-ზე მეტი): ჩვეულებრივ ზღვაში (35 ‰) ის ისევ იძირება, მკვდარ ზღვაში კი ტივტივებს.</p>":""}${Z.q==1?"<h3>🤔 რატომ ამოვიდა ობიექტი?</h3>"+ch(["მარილიანი წყალი უფრო მკვრივია და ობიექტს მეტი ძალით ამოაგდებს","ობიექტი მარილისგან მსუბუქდება","მარილი წყალს ათბობს და ობიექტს ზემოთ წევს"],0,()=>{Z.q=2;render()},"ობიექტი იგივეა, წყალი შეიცვალა: მარილი წყალს მძიმეს (უფრო მკვრივს) ხდის, ამიტომ ის ობიექტს ზემოთ მეტი ძალით ამოაგდებს."):Z.q==2?"<div class=\"done\">🎓 მარილი წყალს მკვრივს ხდის, ამიტომ ზღვაში ცურვა მდინარეზე უფრო ადვილია, ხოლო ძალიან მარილიან მკვდარ ზღვაში თითქმის შეუძლებელია ჩაძირვა!</div>":""}<small>სიმკვრივე დაახლოებითი მნიშვნელობებია.</small></div>`}
+function saltAdd(){if(Z.n>=15)return;Z.n++;if(!Z.q&&rho(Z.n*10)-RO[Z.obj]>=12)Z.q=1;render()}
+function sloop(){requestAnimationFrame(sloop);if(S.v!="salt"||!E("o1"))return;Z.y1+=(tgt(rho(Z.n*10))-Z.y1)*.04;Z.y2+=(tgt(rho(SW[Z.sea][1]))-Z.y2)*.04;E("o1").setAttribute("transform",`translate(100 ${Z.y1})`);E("o2").setAttribute("transform",`translate(300 ${Z.y2})`)}
+requestAnimationFrame(sloop);
+/* კუნძულის კონსტრუქტორი */
+const W=24,H=16;let G=new Uint8Array(W*H),B={tool:"up",sz:1,T:0,msg:"",ship:null};
+const BT=["ამოწიე ხმელეთი ისე, რომ ოკეანის ნაწილი ნახევრად შემოისაზღვროს — შექმენი ზღვა!","ახლა ხმელეთი ბოლომდე შეკარი, რომ ოკეანესთან გასასვლელი აღარ დარჩეს — ეს ტბაა! (მინიმუმ 12 უჯრის ზომის)","დაამატე ვიწრო გასასვლელი (სრუტე), რომ გემებმა ისევ ოკეანეში გასვლა შეძლონ! (ტბა მინიმუმ 4×4 უჯრის იყოს)"];
+const BM=["🌊 გილოცავ, შენ ახლახან შექმენი ზღვა! ზღვა ოკეანის ნაწილია — წყლით ოკეანეს უკავშირდება და ხმელეთშია შეჭრილი.","🏞️ ეს უკვე ტბაა! წყალი ყველა მხრიდან ხმელეთითაა გარშემორტყმული — ზუსტად ისე, როგორც კასპიის ზღვა.","🚢 შენ ააშენე სრუტე — ვიწრო წყლის გზა, როგორც ბოსფორი ან გიბრალტარი. ახლა გემები ოკეანეში გავლენ!"];
+const N4=[[1,0],[-1,0],[0,1],[0,-1]];
+function comp(ok){const lab=new Int16Array(W*H).fill(-1),L=[];for(let s=0;s<W*H;s++){if(!ok(s)||lab[s]>=0)continue;const q=[s],c={n:0,b:0};lab[s]=L.length;while(q.length){const i=q.pop(),x=i%W,y=(i/W)|0;c.n++;if(x==0||y==0||x==W-1||y==H-1)c.b=1;for(const[a,b]of N4){const u=x+a,v=y+b;if(u<0||v<0||u>=W||v>=H)continue;const j=v*W+u;if(ok(j)&&lab[j]<0){lab[j]=L.length;q.push(j)}}}L.push(c)}return{lab,L}}
+function kk(i){const x=i%W,y=(i/W)|0;let k=0;for(const[a,b]of N4){let u=x+a,v=y+b;while(u>=0&&v>=0&&u<W&&v<H){if(G[v*W+u]){k++;break}u+=a;v+=b}}return k}
+function an(){const wc=comp(i=>!G[i]);let c3=0,lake=0;
+ for(let i=0;i<W*H;i++)if(!G[i]&&wc.L[wc.lab[i]].b&&kk(i)>=3)c3++;
+ wc.L.forEach(c=>{if(!c.b&&c.n>=12)lake=1});
+ const core=i=>!G[i]&&N4.every(([a,b])=>{const u=i%W+a,v=((i/W)|0)+b;return u<0||v<0||u>=W||v>=H||!G[v*W+u]});
+ const cc=comp(core);let st=0;
+ cc.L.forEach((c,id)=>{if(!c.b&&c.n>=2){const i=cc.lab.indexOf(id);if(wc.L[wc.lab[i]].b)st=1}});
+ return{sea:c3>=10,lake,st}}
+function build(){return `<div class="card"><h2>🏝️ ააშენე კუნძული და შექმენი ზღვა!</h2><p>ცარიელ ოკეანეში ამოწიე ხმელეთი (გადაათრიე თითი ან მაუსი) და შეასრულე დავალებები:</p><ol>${BT.map((t,i)=>`<li style="${B.T==i?"font-weight:700":""}">${i<B.T?"✅":i==B.T?"👉":"⬜"} ${t}</li>`).join("")}</ol><div>${[["up","⛰️ ხმელეთის ამოწევა"],["dn","🌊 წყლის დაბრუნება"],["sh","🚢 გემის გამოცდა"]].map(t=>`<button class="tab ${B.tool==t[0]?"on":""}" onclick="B.tool='${t[0]}';render()">${t[1]}</button>`).join("")} ფუნჯი: ${[1,2,3].map(n=>`<button class="tab ${B.sz==n?"on":""}" onclick="B.sz=${n};render()">${n}</button>`).join("")}<button class="tab" onclick="G.fill(0);B.T=0;B.msg='';B.ship=null;render()">🗑️ ახალი ოკეანე</button></div><canvas id="bc" width="600" height="400" style="width:100%;border-radius:14px;margin-top:8px;touch-action:none;background:#1c7ed6"></canvas><div style="font-weight:700;margin-top:6px">${B.msg}</div><small>ტბა ღია ცისფერ-მწვანედ ჩანს. რუკის კიდეები ოკეანეს ნიშნავს.</small>${B.T>=3?`<div class="done">🏆 ზღვა, ტბა და სრუტე — ყველაფერი შენ შექმენი! სცადე 🚢 გემის გამოცდა: დააჭირე წყალს და გაიგე, შეუძლია თუ არა გემს ოკეანეში გასვლა.</div>`:""}</div>`}
+function bld(){const c=E("bc"),x=c.getContext("2d"),cs=25;
+ function dr(){const wc=comp(i=>!G[i]);for(let i=0;i<W*H;i++){const X=i%W,Y=(i/W)|0,nb=N4.map(([a,b])=>{const u=X+a,v=Y+b;return u>=0&&v>=0&&u<W&&v<H?G[v*W+u]:0}),inl=nb.every(v=>v);let col;
+  if(G[i])col=inl?"#2f9e44":"#e9c46a";else{const q=wc.L[wc.lab[i]];col=!q.b&&q.n>=12?"#3bc9db":nb.some(v=>v)?"#4dabf7":"#1c7ed6"}
+  x.fillStyle=col;x.fillRect(X*cs,Y*cs,cs,cs);if(G[i]&&inl&&(i*7)%11==0){x.font="18px serif";x.fillText("🌴",X*cs+3,Y*cs+19)}}
+  if(B.ship){x.font="22px serif";x.fillText(S.av,B.ship[0]*cs+1,B.ship[1]*cs+20)}}
+ dr();let on=0;
+ const cell=e=>{const r=c.getBoundingClientRect();return[Math.min(W-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*W))),Math.min(H-1,Math.max(0,Math.floor((e.clientY-r.top)/r.height*H)))]};
+ const ap=e=>{const[a,b]=cell(e),o=(B.sz/2)|0;for(let u=0;u<B.sz;u++)for(let v=0;v<B.sz;v++){const p=a+u-o,q=b+v-o;if(p>=0&&q>=0&&p<W&&q<H)G[q*W+p]=B.tool=="up"?1:0}dr()};
+ c.onpointerdown=e=>{const[a,b]=cell(e);if(B.tool=="sh"){if(G[b*W+a])B.msg="🚢 ხმელეთზე გემი ვერ დადგება — აირჩიე წყალი!";else{B.ship=[a,b];const w=comp(i=>!G[i]);B.msg=w.L[w.lab[b*W+a]].b?"✅ გემი ოკეანეში გავა! ეს წყალი ოკეანეს უკავშირდება.":"🚧 ჩიხია! ეს ჩაკეტილი წყალია — გემი ოკეანეში ვერ გავა (ტბაა)."}render();return}on=1;c.setPointerCapture(e.pointerId);ap(e)};
+ c.onpointermove=e=>{if(on)ap(e)};
+ c.onpointerup=c.onpointercancel=()=>{if(!on)return;on=0;const r=an();if(B.T==0&&r.sea){B.T=1;B.msg=BM[0]}else if(B.T==1&&r.lake){B.T=2;B.msg=BM[1]}else if(B.T==2&&r.st){B.T=3;B.msg=BM[2]}render()}}
+/* პორტის ინსპექტორი */
+let PT=null;
+/* [სახელი,გრძედი,განედი,ტემპერატურა,მაქს°C,ბინადრები,გასასვლელი] */
+const PS={
+cas:["კასპიის ზღვა",51,42,"სამხრეთში ზაფხულში 25–28°C-მდე თბება; ჩრდილოეთი ნაწილი ზამთარში იყინება",28,"ზუთხი, კასპიის სელაპი, ქაშაყი","🚧 ოკეანისკენ სრუტე არ აქვს — ხმელეთითაა გარშემორტყმული და ტბაა"],
+blk:["შავი ზღვა",34,43.5,"დაახლოებით 6–26°C: ზამთარში გრილია, ზაფხულში თბილი",26,"დელფინები, კეფალი, ხამსა, კიბორჩხალები","✅ ბოსფორი → მარმარილოს ზღვა → დარდანელი → ხმელთაშუა ზღვა"],
+med:["ხმელთაშუა ზღვა",18,35,"დაახლოებით 14–27°C",27,"ზღვის კუ, მონაზონი სელაპი, ტუნა, დელფინები","✅ გიბრალტარის სრუტე → ატლანტის ოკეანე"],
+bar:["ბარენცის ზღვა",42,73,"ცივია: მთელი წლის განმავლობაში დაახლოებით 0–10°C",10,"ვეშაპები, თეთრი დათვი ნაპირებთან, ქაშაყი","✅ ჩრდილოეთის ყინულოვანი ოკეანის ნაწილია"],
+whi:["თეთრი ზღვა",38,65.3,"ზაფხულში დაახლოებით 8–15°C; ზამთარში დიდი ნაწილი იყინება",15,"ბელუგა ვეშაპი, ქაშაყი, სელაპი","✅ ბარენცის ზღვის ყურეა — ჩრდილოეთის ყინულოვან ოკეანეს უკავშირდება"],
+bal:["ბალტიის ზღვა",19,58.5,"ზაფხულში დაახლოებით 15–20°C; ძალიან ცოტა მარილს შეიცავს (5–8‰)",20,"ქაშაყი, ორაგული, ნაცრისფერი სელაპი","✅ დანიის ვიწრო სრუტეებით ჩრდილოეთის ზღვასთან და ატლანტიკასთან"],
+red:["წითელი ზღვა",38,20,"ძალიან თბილია: დაახლოებით 22–30°C",30,"მარჯნის რიფის თევზები, ზვიგენები, დუგონგი","✅ ბაბ-ელ-მანდების სრუტით ინდოეთის ოკეანესთან"],
+arb:["არაბეთის ზღვა",65,15,"თბილია: დაახლოებით 25–30°C",30,"ვეშაპები, ზვიგენები, ზღვის კუები","✅ ინდოეთის ოკეანის ნაწილია"],
+car:["კარიბის ზღვა",-75,15,"თბილია: დაახლოებით 26–29°C",29,"მარჯნის თევზები, ზღვის კუ, მანატი","✅ ატლანტის ოკეანეს ებჯინება"]};
+const PC=[
+{t:"საქმე №1: სამი კაპიტანი",ships:[
+{e:"🚢",n:"კაპიტანი ლევანი",q:"პირდაპირ კასპიის ზღვიდან მოვცურავ ატლანტის ოკეანის გავლით!",ok:0,
+ it:[["🧭","გზის რუკა","კაპიტანმა გზა კასპიიდან პირდაპირ ატლანტისკენ გაავლო. გადაამოწმე რუკაზე: აქვს კასპიის ზღვას სრუტე ოკეანისკენ?"],["🐟","ზუთხი ბადეში","ზუთხი კასპიის ზღვის თევზია, ე.ი. კაპიტანი კასპიაზე ნამდვილად იყო, მაგრამ ეს არ ამტკიცებს, რომ ოკეანეში გავიდა."]],
+ ex:"კასპიის ზღვა ყველა მხრიდან ხმელეთითაა გარშემორტყმული — სინამდვილეში ტბაა. ოკეანეში გასასვლელი არ არსებობს."},
+{e:"🛥️",n:"კაპიტანი ნინო",q:"ბარენცის ზღვაში ვიყავი, იქ ძალიან თბილოდა და მარჯნის რიფები ვნახე!",ok:0,
+ it:[["🧥","ბეწვის ქურთუკები","მეზღვაურებს ბეწვის ქურთუკები აცვიათ, გემბანზე კი ყინულის ნატეხებია."],["📷","რიფის ფოტო","ფოტო არ ამტკიცებს, სად არის გადაღებული. მარჯანს თბილი წყალი სჭირდება (დაახლოებით 23°C-ზე მეტი) — რუკაზე ნახე ბარენცის ზღვა რომელ ოკეანეშია."]],
+ ex:"ბარენცის ზღვა ჩრდილოეთის ყინულოვან ოკეანეშია: წყალი მხოლოდ 0–10°C-ია. მარჯნის რიფები იქ არ იზრდება."},
+{e:"⛵",n:"კაპიტანი დავითი",q:"შავი ზღვიდან გამოვედი, ხმელთაშუა ზღვა გავიარე და ატლანტის ოკეანეში გავედი!",ok:1,
+ it:[["🛂","სრუტეების ბეჭდები","საბუთებზე ორი ბეჭედია: „ბოსფორი“ და „გიბრალტარი“. გადაამოწმე რუკაზე, ამ სრუტეებით შეიძლება თუ არა ასეთი გზა."],["🏺","ზეთისხილის ამფორები","ხმელთაშუა ზღვის პორტებიდან ჩატვირთული ამფორებია — გზას ეთანხმება."]],
+ ex:"შავი ზღვა → ბოსფორი → ხმელთაშუა ზღვა → გიბრალტარი → ატლანტის ოკეანე: ეს ნამდვილი გზაა."}]},
+{t:"საქმე №2: ერთი მატყუარა",ships:[
+{e:"🚤",n:"კაპიტანი თამარი",q:"წითელი ზღვიდან მოვდივარ — იქ ძალიან თბილია და მარჯნის რიფებზე ვცურავდი!",ok:1,
+ it:[["🤿","სასნორკლე ნიღბები","ფოტოებზე ტროპიკული თევზებია. გადაამოწმე რუკაზე წითელი ზღვის ტემპერატურა."],["🌡️","თერმომეტრი","გემბანის თერმომეტრი 28°C-ს აჩვენებს."]],
+ ex:"წითელი ზღვა ძალიან თბილია (დაახლოებით 22–30°C) და მარჯნის რიფებით მდიდარია."},
+{e:"🛥️",n:"კაპიტანი გიორგი",q:"ბალტიის ზღვიდან ვცურავ; იქ წყალი ბევრად ნაკლებ მარილიანია, ვიდრე ხმელთაშუაში. დანიის სრუტეებით ჩრდილოეთის ზღვაში გამოვედი.",ok:1,
+ it:[["🧂","მარილმზომი","აჩვენებს დაახლოებით 7‰-ს. შეადარე ხმელთაშუა ზღვას რუკაზე."],["🦭","სელაპის ფოტო","ნაცრისფერი სელაპი ბალტიის ზღვაში ცხოვრობს."]],
+ ex:"ბალტიის ზღვაში ბევრი მდინარე ჩაედინება და მარილიანობა დაბალია; ვიწრო სრუტეები ჩრდილოეთის ზღვისკენ მიდის."},
+{e:"⛵",n:"კაპიტანი ნიკა",q:"თეთრი ზღვიდან გამოვედი; ზაფხულში იქ პინგვინებს ვუყურებდი!",ok:0,
+ it:[["📷","პინგვინების ფოტო","უკანა მხარეს წერია: „ანტარქტიდა, ვედელის ზღვა“. რომელ ნახევარსფეროშია ანტარქტიდა?"],["🧊","ყინულის ნიმუში","რუკაზე გადაამოწმე, რა ტემპერატურაა თეთრ ზღვაში და ვინ ცხოვრობს იქ."]],
+ ex:"პინგვინები სამხრეთ ნახევარსფეროში, ანტარქტიდასთან ცხოვრობენ. თეთრი ზღვა ჩრდილოეთშია — იქ ბელუგა ვეშაპი და სელაპებია."}]},
+{t:"საქმე №3: გასასვლელები",ships:[
+{e:"🚢",n:"კაპიტანი ანა",q:"არაბეთის ზღვიდან მოვცურავ — ეს ინდოეთის ოკეანის ნაწილია.",ok:1,
+ it:[["🗺️","რუკა","ზღვა ინდოეთსა და არაბეთის ნახევარკუნძულს შორისაა. რომელ ოკეანეს ეკუთვნის? გადაამოწმე."],["🦈","ზვიგენის კბილი","ზვიგენები და ზღვის კუები არაბეთის ზღვაში ცხოვრობენ."]],
+ ex:"არაბეთის ზღვა ინდოეთის ოკეანის ნაწილია."},
+{e:"🛥️",n:"კაპიტანი ვახო",q:"ხმელთაშუა ზღვიდან გიბრალტარის სრუტით პირდაპირ წყნარ ოკეანეში გავედი!",ok:0,
+ it:[["🛂","გიბრალტარის ბეჭედი","გადაამოწმე რუკაზე, რომელ ოკეანეში გადის ხმელთაშუა ზღვა გიბრალტარის გავლით."],["🌍","გლობუსი","წყნარი ოკეანე დედამიწის მეორე მხარესაა, გიბრალტარიდან ძალიან შორს."]],
+ ex:"გიბრალტარი ხმელთაშუა ზღვას ატლანტის ოკეანესთან აკავშირებს და არა წყნარ ოკეანესთან."},
+{e:"⛵",n:"კაპიტანი მარიამი",q:"კარიბის ზღვიდან მოვდივარ. წყალი თბილი იყო, მარჯნები და მანატი ვნახე!",ok:1,
+ it:[["🌡️","თერმომეტრი","დაახლოებით 28°C. გადაამოწმე რუკაზე კარიბის ზღვის ტემპერატურა."],["🪸","რიფის ფოტო","მარჯნის თევზები და ზღვის კუ — ბინადრები შეადარე რუკის ბარათს."]],
+ ex:"კარიბის ზღვა თბილია (26–29°C); იქ მარჯნები, ზღვის კუები და მანატი ცხოვრობს."}]}];
+function ptInit(){PT={c:0,st:{},op:{},seen:{},m:{},wrong:0,sea:null,ord:null};ptOrd()}
+function ptOrd(){PT.ord=PC[PT.c].ships.map((x,i)=>i);if(PT.c>0)PT.ord.sort(()=>Math.random()-.5)}
+function ptItem(k,j){PT.op[k]=j;PT.seen[k]=1;render()}
+function ptSea(k){PT.sea=k;render()}
+function ptStamp(k,v){const sh=PC[PT.c].ships[+k.split("-")[1]];
+ if(!PT.seen[k])PT.m[k]="🔎 ჯერ გემბანზე ერთი ნივთი მაინც დაათვალიერე!";
+ else if(v==sh.ok){PT.st[k]=v;PT.m[k]=""}
+ else{PT.wrong++;PT.m[k]="❌ არასწორია. 💡 შეადარე კაპიტნის სიტყვები რუკას: ზღვის ტემპერატურა, ბინადრები და გასასვლელი ეთანხმება ნაამბობს?"}
+ render()}
+function ptNext(){PT.c++;PT.sea=null;if(PT.c<PC.length)ptOrd();render();scrollTo({top:0})}
+function pship(sh,k){const d=PT.st[k]!=null,j=PT.op[k];
+ return `<div class="card pship">${d?`<div class="stp ${PT.st[k]?"ok":"no"}">${PT.st[k]?"დაშვებულია":"უარყოფილია"}</div>`:""}<div style="font-size:2.4rem">${sh.e}</div><h3>${sh.n}</h3><p><i>„${sh.q}“</i></p><p><b>🔎 გემბანზე:</b></p><div>${sh.it.map((t,i)=>`<button class="tab ${j===i?"on":""}" onclick="ptItem('${k}',${i})">${t[0]} ${t[1]}</button>`).join("")}</div><p style="min-height:3.2em">${j!=null?sh.it[j][2]:"<small>დააჭირე ნივთს და დაათვალიერე</small>"}</p>${d?`<div class="exb">${PT.st[k]?"✅ სიმართლეა! ":"🚫 ტყუილია! "}${sh.ex}</div>`:`<button class="btn" onclick="ptStamp('${k}',1)">✅ დაშვებულია</button><button class="btn" style="background:linear-gradient(#ff8787,#c92a2a)" onclick="ptStamp('${k}',0)">🚫 უარყოფილია</button><div style="font-weight:700">${PT.m[k]||""}</div>`}</div>`}
+function ptMap(){const f=800/48,pins=Object.keys(PS).map(k=>{const p=PS[k],x=(p[1]+180)*2.2222,y=(90-p[2])*2.2222,on=PT.sea===k;return `<g class="pin" onclick="ptSea('${k}')"><circle cx="${x}" cy="${y}" r="${f*(on?.7:.45)}" fill="#ffe066" stroke="#e8590c" stroke-width="${f/8}"/>${on?`<text x="${x}" y="${y-f}" font-size="${f}" font-weight="bold" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="${f/30}">${p[0]}</text>`:""}</g>`}).join("");return wm([0,0,800,400],pins)}
+function ptCard(){const k=PT.sea;if(!k)return "<p>👆 დააჭირე ზღვას რუკაზე ან ღილაკს — ნახავ ტემპერატურას, ბინადრებს და გასასვლელს.</p>";const p=PS[k];
+ return `<div class="card" style="border:3px solid #339af0"><h3>🌊 ${p[0]}</h3><p>🌡️ ${p[3]}</p><div class="pb" style="background:#ced4da"><i style="width:${Math.max(4,p[4]/32*100)}%;background:rgb(${mix([60,140,255],[240,70,40],Math.min(1,p[4]/30))})"></i></div><p>🐟 ბინადრები: ${p[5]}</p><p>🚪 გასასვლელი: ${p[6]}</p></div>`}
+function port(){if(!PT)ptInit();if(PT.c>=PC.length)return `<div class="card cert"><div style="font-size:3.1rem">🛂⚓🛂</div><h1>პორტის მთავარი ინსპექტორი</h1><h2>${S.av} ${S.n?esc(S.n):"ინსპექტორი"}</h2><p>ყველა კაპიტანი გადაამოწმე და მატყუარები გამოააშკარავე!</p><p>${PT.wrong==0?"⭐⭐⭐ უშეცდომოდ!":PT.wrong<4?"⭐⭐ ძალიან კარგი!":"⭐ კარგი დასაწყისია!"} შეცდომები: ${PT.wrong}</p><button class="btn" onclick="ptInit();render()">🔄 თავიდან</button></div>`;
+ const cs=PC[PT.c],all=cs.ships.every((x,i)=>PT.st[PT.c+"-"+i]!=null);
+ return `<div class="card"><h2>🛂 პორტის მთავარი ინსპექტორი</h2><p>პორტში 3 გემი შემოდის. კაპიტნები ყვებიან, საიდან მოცურავენ, მაგრამ ზოგი მათგანი იტყუება! დაათვალიერე გემბანზე არსებული ნივთები, გადაამოწმე რუკაზე და დაარტყი ბეჭედი.</p><p><b>${cs.t}</b> • ${PT.c+1} / ${PC.length} • ❌ შეცდომები: ${PT.wrong}</p></div><div class="row" style="margin-top:10px">${PT.ord.map(i=>pship(cs.ships[i],PT.c+"-"+i)).join("")}</div>${all?`<div class="done">🎉 ყველა გემი გადაამოწმე! <button class="btn" onclick="ptNext()">${PT.c<PC.length-1?"შემდეგი საქმე":"დასრულება"} ➜</button></div>`:""}<div class="card"><h2>🗺️ ინსპექტორის რუკა</h2>${ptMap()}<p>${Object.keys(PS).map(k=>`<button class="btn chip ${PT.sea===k?"s":""}" onclick="ptSea('${k}')">${PS[k][0]}</button>`).join("")}</p>${ptCard()}</div>`}
+/* ფერები სიღრმეში */
+const LC=[["წითელი",[230,40,40],10],["ყვითელი",[250,210,30],30],["მწვანე",[40,170,70],160],["ლურჯი",[30,90,230],300]];
+let L={d:0,lamp:0,in:[],ok:0,fb:"",code:[]};
+function ltGen(){do{L.code=[0,0,0,0].map(()=>Math.random()*4|0)}while(!L.code.includes(0)||!L.code.includes(1))}ltGen();
+const lv=(i,d)=>Math.max(0,1-d/LC[i][2]),ly=d=>30+d*1.85;
+const lcol=(i,d,on)=>{if(on)return`rgb(${LC[i][1]})`;const k=Math.max(.3,1-d/200);return`rgb(${mix([130,135,140].map(x=>x*k),LC[i][1].map(x=>x*k),lv(i,d))})`};
+function lt(){const wc=d=>`rgb(${mix([120,210,240],[3,10,35],Math.min(1,d/150))})`;
+ return `<div class="card"><h2>🔦 რატომ ბნელდება სიღრმეში და სად იკარგება ფერები?</h2><p>წყალი მზის სხივებს შთანთქავს, ამიტომ სხვადასხვა ფერი სხვადასხვა სიღრმეზე „ქრება“ — პირველი წითელი! ჩაუშვი მკვლევარი ფერადი დროშებით და უყურე.</p><div class="row"><div><svg viewBox="0 0 400 300" role="img" aria-label="წყალქვეშა მკვლევარი ფერადი დროშებით"><defs><linearGradient id="ltg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wc(0)}"/><stop offset="1" stop-color="${wc(120)}"/></linearGradient></defs><rect width="400" height="300" fill="url(#ltg)"/><rect y="262" width="400" height="38" fill="#7a6a45"/><rect y="262" width="400" height="38" fill="#000" opacity=".35"/>${[0,30,60,90,120].map(d=>`<line x1="0" x2="12" y1="${ly(d)}" y2="${ly(d)}" stroke="#fff"/><text x="16" y="${ly(d)+4}" font-size="12" fill="#fff" stroke="#000" stroke-width=".3">${d} მ</text>`).join("")}${L.code.map((c,i)=>`<circle id="lc${i}" cx="${150+i*40}" cy="282" r="12" stroke="#fff" stroke-width="2"/>`).join("")}<g id="ltd"><circle id="ltgl" cx="30" cy="-10" r="75" fill="#fff" opacity="0"/><text font-size="34" text-anchor="middle" y="8">🤿</text>${LC.map((c,i)=>`<line x1="${22+i*18}" y1="10" x2="${22+i*18}" y2="-30" stroke="#ddd" stroke-width="2"/><rect id="lf${i}" x="${22+i*18}" y="-30" width="15" height="11" stroke="#fff" stroke-width=".8"/>`).join("")}</g></svg></div><div><label>⬇️ სიღრმე: <b id="ltdv"></b></label><input type="range" min="0" max="120" value="${L.d}" aria-label="სიღრმე" oninput="L.d=+this.value;ltUp()"><p><button class="tab ${L.lamp?"on":""}" onclick="L.lamp^=1;render()">🔦 თეთრი პროჟექტორი: ${L.lamp?"ჩართულია":"გამორთულია"}</button></p><h3>🌈 მზის სხივიდან რა რჩება?</h3>${LC.map((c,i)=>`<div>${c[0]}: <b id="lp${i}"></b><div class="pb" style="background:#ced4da"><i id="lb${i}" style="background:rgb(${c[1]})"></i></div></div>`).join("")}<div id="ltm" style="font-weight:700;margin-top:8px"></div></div></div><h3>🔐 ფსკერზე დამალული კოდი</h3><p>ჩაუშვი მკვლევარი ფსკერამდე (110 მ-ზე ქვემოთ), ჩართე პროჟექტორი და შეიყვანე 4 ფერი მარცხნიდან მარჯვნივ:</p><div style="font-size:1.6rem">${[0,1,2,3].map(i=>L.in[i]!=null?`<span style="color:rgb(${LC[L.in[i]][1]})">●</span>`:"○").join(" ")}</div>${L.ok?`<div class="done">🎉 კოდი სწორია! თეთრი სინათლე ყველა ფერს შეიცავს: წყალმა წითელი და ყვითელი შთანთქა, პროჟექტორმა კი ისინი დაგვიბრუნა. <button class="btn" onclick="ltGen();L.in=[];L.ok=0;L.fb='';render()">🔄 ახალი კოდი</button></div>`:LC.map((c,i)=>`<button class="btn" style="background:rgb(${c[1]});color:${i==1?"#12304d":"#fff"}" onclick="ltPick(${i})">${c[0]}</button>`).join("")}<div style="font-weight:700">${L.fb}</div></div>`}
+function ltPick(i){if(L.d<110){L.fb="⬇️ ჯერ მკვლევარი ფსკერამდე ჩაუშვი (110 მ-ზე ქვემოთ)!";render();return}
+ L.in.push(i);L.fb="";if(L.in.length==4){if(L.in.every((x,k)=>x==L.code[k]))L.ok=1;else{L.in=[];L.fb="❌ კოდი არასწორია. გაიხსენე: წითელი და ყვითელი სიღრმეში მუქდება — სცადე თეთრი პროჟექტორი!"}}render()}
+function ltUp(){const d=L.d,e=id=>E(id);if(!e("ltd"))return;
+ e("ltd").setAttribute("transform",`translate(70 ${ly(d)})`);e("ltgl").setAttribute("opacity",L.lamp?.3:0);e("ltdv").textContent=d+" მ";
+ LC.forEach((c,i)=>{e("lf"+i).setAttribute("fill",lcol(i,d,L.lamp));const p=Math.round(lv(i,d)*100);e("lp"+i).textContent=p+"%";e("lb"+i).style.width=p+"%"});
+ L.code.forEach((c,i)=>{const o=e("lc"+i),v=d>=110;o.setAttribute("fill",v?lcol(c,d,L.lamp):"#222");o.setAttribute("opacity",v?1:.35)});
+ e("ltm").textContent=(d<10?"☀️ ზედაპირთან ყველა ფერი კარგად ჩანს.":d<30?"🔴 წითელი უკვე გაქრა — წყალი მას პირველს შთანთქავს!":d<100?"🟡 ყვითელიც გაქრა. დარჩა მწვანე და ლურჯი.":"💚💙 ჩანს მხოლოდ მწვანე და ლურჯი.")+(L.lamp&&d>=10?" 🔦 თეთრი სინათლე ყველა ფერს შეიცავს და ნამდვილ ფერებს აბრუნებს.":"")}
+(function(){const mi=E("tb-minus"),pu=E("tb-plus"),vl=E("tb-val"),th=E("tb-theme"),dk=()=>document.documentElement.dataset.theme=="dark";
+ const sync=()=>{vl.textContent=Math.round(FS[FI]*100)+"%";mi.disabled=FI<=0;pu.disabled=FI>=FS.length-1;th.setAttribute("aria-checked",dk())};
+ mi.onclick=()=>{setFs(FI-1,1);sync()};pu.onclick=()=>{setFs(FI+1,1);sync()};vl.onclick=()=>{setFs(1,1);sync()};th.onclick=()=>{setTheme(dk()?"light":"dark",1);sync()};sync()})();
+render();
+</script></body></html>
